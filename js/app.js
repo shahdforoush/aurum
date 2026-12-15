@@ -1,8 +1,8 @@
 import {
   store, today, isoDate, parseDate, fmtDate, validateProgram, weekInfo, resolveItem, nextDay,
   daysDoneInWeek, lastEntry, repRange, e1rm, encodeProgram, decodeProgram,
-} from './store.js';
-import { lineChart } from './chart.js';
+} from './store.js?v=3';
+import { lineChart } from './chart.js?v=3';
 
 const BUILT_IN = 'programs/return-to-training.json';
 const $view = document.getElementById('view');
@@ -658,9 +658,19 @@ document.addEventListener('click', async e => {
       break;
     case 'import-sheet': importSheet(); break;
     case 'import-link': {
-      const v = document.getElementById('imp-link').value.trim();
-      const code = v.includes('#program=') ? v.split('#program=')[1] : v;
-      try { await loadProgram(await decodeProgram(code), 'link'); } catch (err) { toast(err.message || 'That link could not be read'); }
+      const v = document.getElementById('imp-link').value.replace(/\s+/g, '');
+      if (!v) { toast('Paste the program link first'); break; }
+      try {
+        const short = v.match(/[?&]p=([a-z0-9-]+)/i);
+        if (short && !/#program=|%23program/i.test(v)) {
+          const res = await fetch(`programs/${short[1]}.json`, { cache: 'no-store' });
+          if (!res.ok) throw new Error('Program not found');
+          await loadProgram(await res.json(), 'link');
+        } else {
+          const code = v.split(/#program=|%23program%3D/i).pop();
+          await loadProgram(await decodeProgram(code), 'link');
+        }
+      } catch (err) { toast(err.message || 'That link could not be read'); }
       break;
     }
     case 'load-builtin':

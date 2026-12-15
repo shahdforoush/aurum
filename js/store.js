@@ -147,8 +147,15 @@ export async function encodeProgram(p) {
 }
 
 export async function decodeProgram(code) {
-  const [kind, body] = [code.slice(0, 2), code.slice(2)];
-  let bytes = unb64url(body);
+  // Pasted links can pick up spaces, line breaks or %-encoding; keep only base64url characters.
+  code = String(code).trim();
+  try { code = decodeURIComponent(code); } catch {}
+  const start = code.search(/[zj]\./);
+  if (start < 0) throw new Error('That doesn’t look like a program link.');
+  const kind = code.slice(start, start + 2);
+  const body = code.slice(start + 2).replace(/[^A-Za-z0-9_-]/g, '');
+  let bytes;
+  try { bytes = unb64url(body); } catch { throw new Error('That program link is damaged. Ask your coach to resend it.'); }
   if (kind === 'z.') bytes = await streamBytes(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')));
   else if (kind !== 'j.') throw new Error('Unrecognised program link.');
   return validateProgram(JSON.parse(new TextDecoder().decode(bytes)));
