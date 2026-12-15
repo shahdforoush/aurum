@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aurum · Coach</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="view" style="padding-bottom:40px">
+    <div class="eyebrow">Coach tools</div>
+    <h1 class="title">Send a program</h1>
+    <p class="subtitle">Pick a program file, add the client's name, and send them the link. The program travels inside the link itself; nothing is uploaded anywhere.</p>
+
+    <div class="card stack">
+      <label class="btn ghost" style="cursor:pointer">Choose program file (.json)<input type="file" id="file" accept=".json,application/json" hidden></label>
+      <button class="btn ghost" id="builtin">Use “Return to Training”</button>
+    </div>
+
+    <div id="out"></div>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script type="module">
+    import { validateProgram, encodeProgram } from './js/store.js';
+    const out = document.getElementById('out');
+    const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2000); };
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    let program = null;
+
+    function show() {
+      out.innerHTML = `<h2 class="section">Program</h2><div class="card stack">
+        <h3>${esc(program.title)}</h3><div class="muted small">${esc(program.subtitle || '')} · ${program.days.length} days · ${program.weeks.length} weeks</div>
+        <label class="field"><span>Client name</span><input class="input" id="client" value="${esc(program.client)}"></label>
+        <label class="field"><span>Coach name</span><input class="input" id="coach" value="${esc(program.coach)}"></label>
+        <button class="btn primary" id="make">Create link</button></div><div id="link"></div>`;
+      document.getElementById('make').onclick = make;
+    }
+    async function make() {
+      const client = document.getElementById('client').value.trim();
+      const p = { ...program, client, coach: document.getElementById('coach').value.trim() };
+      if (client) p.id = `${program.id}-${client.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+      const url = new URL('./', location.href).href + '#program=' + await encodeProgram(p);
+      document.getElementById('link').innerHTML = `<div class="card stack"><div class="muted small">${url.length.toLocaleString()} characters</div>
+        <textarea class="input" readonly style="height:110px;font-size:12px">${esc(url)}</textarea>
+        <button class="btn primary" id="copy">Copy link</button>${navigator.share ? '<button class="btn ghost" id="share">Share…</button>' : ''}</div>`;
+      document.getElementById('copy').onclick = async () => { await navigator.clipboard.writeText(url); toast('Link copied'); };
+      document.getElementById('share')?.addEventListener('click', () => navigator.share({ title: p.title, url }).catch(() => {}));
+    }
+    document.getElementById('file').onchange = async e => {
+      try { program = validateProgram(JSON.parse(await e.target.files[0].text())); show(); } catch (err) { toast(err.message); }
+    };
+    document.getElementById('builtin').onclick = async () => {
+      program = validateProgram(await (await fetch('programs/return-to-training.json')).json()); show();
+    };
+  </script>
+</body>
+</html>
