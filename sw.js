@@ -1,8 +1,8 @@
 // Offline cache for the app shell. Bump VERSION when you deploy changes.
-const VERSION = 'aurum-v2';
+const VERSION = 'aurum-v3';
 const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
-  'js/app.js', 'js/store.js', 'js/chart.js',
+  'js/app.js?v=3', 'js/store.js?v=3', 'js/chart.js?v=3',
   'programs/return-to-training.json',
   'icons/icon.svg', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
