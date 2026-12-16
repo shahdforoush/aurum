@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "rtt-4day-fb-v1",
   "title": "Return to Training",
   "subtitle": "4-Day Full Body · 12 weeks",
@@ -16,88 +16,671 @@
     "rate": "1–2 lb per week"
   },
   "painKeys": [
-    { "key": "elbow", "label": "L elbow" },
-    { "key": "shoulder", "label": "L shoulder" }
+    {
+      "key": "elbow",
+      "label": "L elbow"
+    },
+    {
+      "key": "shoulder",
+      "label": "L shoulder"
+    }
   ],
   "weeks": [
-    { "week": 1, "block": "Block 1", "sets": "two", "rirCompound": "4", "rirIsolation": "3", "note": "Re-entry. Use 60–70% of your old working weights. Expect soreness." },
-    { "week": 2, "block": "Block 1", "sets": "base", "rirCompound": "3", "rirIsolation": "2", "note": "Find your true working loads." },
-    { "week": 3, "block": "Block 1", "sets": "base", "rirCompound": "2–3", "rirIsolation": "2", "note": "Move rehab to phase 2 if the gates are met." },
-    { "week": 4, "block": "Block 1", "sets": "base", "rirCompound": "2", "rirIsolation": "1", "note": "" },
-    { "week": 5, "block": "Block 1", "sets": "base", "rirCompound": "1–2", "rirIsolation": "0–1", "note": "Hardest week of Block 1." },
-    { "week": 6, "block": "Deload", "sets": "half", "rirCompound": "4", "rirIsolation": "4", "deload": true, "note": "Deload: half the sets. Reassess pain, bodyweight trend and strength." },
-    { "week": 7, "block": "Block 2", "sets": "plus", "rirCompound": "3", "rirIsolation": "2", "note": "+1 set on priority lifts (marked ★)." },
-    { "week": 8, "block": "Block 2", "sets": "plus", "rirCompound": "2–3", "rirIsolation": "2", "note": "" },
-    { "week": 9, "block": "Block 2", "sets": "plus", "rirCompound": "2", "rirIsolation": "1", "note": "" },
-    { "week": 10, "block": "Block 2", "sets": "plus", "rirCompound": "1–2", "rirIsolation": "0–1", "note": "" },
-    { "week": 11, "block": "Block 2", "sets": "plus", "rirCompound": "1", "rirIsolation": "0–1", "note": "Hardest week of the program." },
-    { "week": 12, "block": "Deload", "sets": "half", "rirCompound": "4", "rirIsolation": "4", "deload": true, "note": "Deload and review with your coach." }
+    {
+      "week": 1,
+      "block": "Block 1",
+      "sets": "two",
+      "note": "Re-entry. Use 60–70% of your old working weights. Expect soreness.",
+      "rpeCompound": "6",
+      "rpeIsolation": "7"
+    },
+    {
+      "week": 2,
+      "block": "Block 1",
+      "sets": "base",
+      "note": "Find your true working loads.",
+      "rpeCompound": "7",
+      "rpeIsolation": "8"
+    },
+    {
+      "week": 3,
+      "block": "Block 1",
+      "sets": "base",
+      "note": "Move rehab to phase 2 if the gates are met.",
+      "rpeCompound": "7–8",
+      "rpeIsolation": "8"
+    },
+    {
+      "week": 4,
+      "block": "Block 1",
+      "sets": "base",
+      "note": "",
+      "rpeCompound": "8",
+      "rpeIsolation": "9"
+    },
+    {
+      "week": 5,
+      "block": "Block 1",
+      "sets": "base",
+      "note": "Hardest week of Block 1.",
+      "rpeCompound": "8–9",
+      "rpeIsolation": "9–10"
+    },
+    {
+      "week": 6,
+      "block": "Deload",
+      "sets": "half",
+      "deload": true,
+      "note": "Deload: half the sets. Reassess pain, bodyweight trend and strength.",
+      "rpeCompound": "6",
+      "rpeIsolation": "6"
+    },
+    {
+      "week": 7,
+      "block": "Block 2",
+      "sets": "plus",
+      "note": "+1 set on priority lifts (marked ★). Drop sets start on the last set of marked exercises.",
+      "rpeCompound": "7",
+      "rpeIsolation": "8"
+    },
+    {
+      "week": 8,
+      "block": "Block 2",
+      "sets": "plus",
+      "note": "",
+      "rpeCompound": "7–8",
+      "rpeIsolation": "8"
+    },
+    {
+      "week": 9,
+      "block": "Block 2",
+      "sets": "plus",
+      "note": "",
+      "rpeCompound": "8",
+      "rpeIsolation": "9"
+    },
+    {
+      "week": 10,
+      "block": "Block 2",
+      "sets": "plus",
+      "note": "",
+      "rpeCompound": "8–9",
+      "rpeIsolation": "9–10"
+    },
+    {
+      "week": 11,
+      "block": "Block 2",
+      "sets": "plus",
+      "note": "Hardest week of the program.",
+      "rpeCompound": "9",
+      "rpeIsolation": "9–10"
+    },
+    {
+      "week": 12,
+      "block": "Deload",
+      "sets": "half",
+      "deload": true,
+      "note": "Deload and review with your coach.",
+      "rpeCompound": "6",
+      "rpeIsolation": "6"
+    }
   ],
   "days": [
     {
       "id": "d1",
       "name": "Day 1",
       "focus": "Squat + Horizontal Press",
-      "items": [
-        { "id": "hack-squat", "name": "Hack squat", "alt": "or Safety Squat Bar squat", "sets": 3, "reps": "6–10", "kind": "compound", "track": "load", "priority": true, "notes": "No low-bar back squat." },
-        { "id": "machine-chest-press", "name": "Machine chest press", "sets": 3, "reps": "8–12", "kind": "compound", "track": "load", "priority": true, "pain": ["shoulder"], "notes": "Stop the bottom where the left shoulder is pain-free." },
-        { "id": "supinated-pulldown", "name": "Supinated lat pulldown", "alt": "with straps", "sets": 3, "reps": "8–12", "kind": "compound", "track": "load", "pain": ["elbow", "shoulder"], "notes": "Elbows stop at the torso line.", "swap": "Single-arm cable pulldown" },
-        { "id": "seated-leg-curl", "name": "Seated leg curl", "sets": 3, "reps": "10–15", "kind": "isolation", "track": "load" },
-        { "id": "lateral-raise", "name": "Lateral raise", "alt": "DB or cable", "sets": 3, "reps": "12–20", "kind": "isolation", "track": "load" },
-        { "id": "oh-triceps-ext", "name": "Overhead cable triceps extension", "sets": 2, "reps": "10–15", "kind": "isolation", "track": "load", "notes": "No dips or kickbacks." },
-        { "id": "pallof-press", "name": "Half-kneeling Pallof press", "sets": 3, "reps": "10/side", "kind": "functional", "track": "reps", "notes": "Anti-rotation. Brace and resist the pull." },
-        { "rehab": "A" },
-        { "rehab": "B" }
+      "blocks": [
+        {
+          "title": "Strength",
+          "format": "straight",
+          "items": [
+            {
+              "id": "hack-squat",
+              "name": "Hack squat",
+              "alt": "or Safety Squat Bar squat",
+              "sets": 3,
+              "reps": "6–10",
+              "kind": "compound",
+              "track": "load",
+              "priority": true,
+              "notes": "No low-bar back squat."
+            }
+          ]
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "rest": 120,
+          "notes": "Antagonist superset: press, then pull, then rest.",
+          "items": [
+            {
+              "id": "machine-chest-press",
+              "name": "Machine chest press",
+              "sets": 3,
+              "reps": "8–12",
+              "kind": "compound",
+              "track": "load",
+              "priority": true,
+              "pain": [
+                "shoulder"
+              ],
+              "notes": "Stop the bottom where the left shoulder is pain-free."
+            },
+            {
+              "id": "supinated-pulldown",
+              "name": "Supinated lat pulldown",
+              "alt": "with straps",
+              "sets": 3,
+              "reps": "8–12",
+              "kind": "compound",
+              "track": "load",
+              "pain": [
+                "elbow",
+                "shoulder"
+              ],
+              "notes": "Elbows stop at the torso line.",
+              "swap": "Single-arm cable pulldown"
+            }
+          ]
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "rest": 90,
+          "items": [
+            {
+              "id": "seated-leg-curl",
+              "name": "Seated leg curl",
+              "sets": 3,
+              "reps": "10–15",
+              "kind": "isolation",
+              "track": "load"
+            },
+            {
+              "id": "lateral-raise",
+              "name": "Lateral raise",
+              "alt": "DB or cable",
+              "sets": 3,
+              "reps": "12–20",
+              "kind": "isolation",
+              "track": "load",
+              "technique": {
+                "type": "drop",
+                "drops": 2,
+                "fromWeek": 7
+              }
+            }
+          ]
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "straight",
+          "items": [
+            {
+              "id": "oh-triceps-ext",
+              "name": "Overhead cable triceps extension",
+              "sets": 2,
+              "reps": "10–15",
+              "kind": "isolation",
+              "track": "load",
+              "notes": "No dips or kickbacks.",
+              "technique": {
+                "type": "drop",
+                "drops": 2,
+                "fromWeek": 7
+              }
+            }
+          ]
+        },
+        {
+          "title": "Functional",
+          "format": "straight",
+          "items": [
+            {
+              "id": "pallof-press",
+              "name": "Half-kneeling Pallof press",
+              "sets": 3,
+              "reps": "10/side",
+              "kind": "functional",
+              "track": "reps",
+              "notes": "Anti-rotation. Brace and resist the pull."
+            }
+          ]
+        },
+        {
+          "title": "Rehab",
+          "format": "straight",
+          "notes": "Coach-prescribed. Don't skip or swap.",
+          "items": [
+            {
+              "rehab": "A"
+            },
+            {
+              "rehab": "B"
+            }
+          ]
+        }
       ]
     },
     {
       "id": "d2",
       "name": "Day 2",
       "focus": "Hinge + Vertical Press + Athletic",
-      "items": [
-        { "id": "box-jump", "name": "Box jump", "alt": "step down", "sets": 3, "reps": "3", "kind": "functional", "track": "reps", "notes": "Low-volume power. Rest fully." },
-        { "id": "rdl", "name": "Romanian deadlift", "alt": "with straps", "sets": 3, "reps": "6–10", "kind": "compound", "track": "load", "priority": true, "pain": ["elbow"], "swap": "Barbell hip thrust if grip still irritates" },
-        { "id": "landmine-press", "name": "Half-kneeling landmine press", "sets": 3, "reps": "8–12/side", "kind": "compound", "track": "load", "pain": ["shoulder"], "notes": "Shoulder-friendly pressing angle." },
-        { "id": "cs-row", "name": "Chest-supported row", "alt": "machine or T-bar, straps", "sets": 3, "reps": "8–12", "kind": "compound", "track": "load", "priority": true, "pain": ["elbow", "shoulder"], "notes": "Elbows to the torso line only. Supinated grip by default." },
-        { "id": "smith-bss", "name": "Smith Bulgarian split squat", "sets": 3, "reps": "8–12/leg", "kind": "compound", "track": "load" },
-        { "id": "preacher-curl", "name": "EZ-bar preacher curl", "sets": 3, "reps": "10–15", "kind": "isolation", "track": "load", "pain": ["elbow"], "notes": "Palms up. Shoulder stays in front of the body." },
-        { "id": "standing-calf", "name": "Standing calf raise", "sets": 3, "reps": "10–15", "kind": "isolation", "track": "load", "notes": "Pause at the bottom." },
-        { "rehab": "A" }
+      "blocks": [
+        {
+          "title": "Power",
+          "format": "straight",
+          "rest": 90,
+          "notes": "Quality over fatigue. Full rest between jumps.",
+          "items": [
+            {
+              "id": "box-jump",
+              "name": "Box jump",
+              "alt": "step down",
+              "sets": 3,
+              "reps": "3",
+              "kind": "functional",
+              "track": "reps",
+              "notes": "Low-volume power. Rest fully."
+            }
+          ]
+        },
+        {
+          "title": "Strength",
+          "format": "straight",
+          "items": [
+            {
+              "id": "rdl",
+              "name": "Romanian deadlift",
+              "alt": "with straps",
+              "sets": 3,
+              "reps": "6–10",
+              "kind": "compound",
+              "track": "load",
+              "priority": true,
+              "pain": [
+                "elbow"
+              ],
+              "swap": "Barbell hip thrust if grip still irritates"
+            }
+          ]
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "rest": 120,
+          "items": [
+            {
+              "id": "landmine-press",
+              "name": "Half-kneeling landmine press",
+              "sets": 3,
+              "reps": "8–12/side",
+              "kind": "compound",
+              "track": "load",
+              "pain": [
+                "shoulder"
+              ],
+              "notes": "Shoulder-friendly pressing angle."
+            },
+            {
+              "id": "cs-row",
+              "name": "Chest-supported row",
+              "alt": "machine or T-bar, straps",
+              "sets": 3,
+              "reps": "8–12",
+              "kind": "compound",
+              "track": "load",
+              "priority": true,
+              "pain": [
+                "elbow",
+                "shoulder"
+              ],
+              "notes": "Elbows to the torso line only. Supinated grip by default."
+            }
+          ]
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "straight",
+          "items": [
+            {
+              "id": "smith-bss",
+              "name": "Smith Bulgarian split squat",
+              "sets": 3,
+              "reps": "8–12/leg",
+              "kind": "compound",
+              "track": "load"
+            }
+          ]
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "rest": 75,
+          "items": [
+            {
+              "id": "preacher-curl",
+              "name": "EZ-bar preacher curl",
+              "sets": 3,
+              "reps": "10–15",
+              "kind": "isolation",
+              "track": "load",
+              "pain": [
+                "elbow"
+              ],
+              "notes": "Palms up. Shoulder stays in front of the body."
+            },
+            {
+              "id": "standing-calf",
+              "name": "Standing calf raise",
+              "sets": 3,
+              "reps": "10–15",
+              "kind": "isolation",
+              "track": "load",
+              "notes": "Pause at the bottom."
+            }
+          ]
+        },
+        {
+          "title": "Rehab",
+          "format": "straight",
+          "notes": "Coach-prescribed. Don't skip or swap.",
+          "items": [
+            {
+              "rehab": "A"
+            }
+          ]
+        }
       ]
     },
     {
       "id": "d3",
       "name": "Day 3",
       "focus": "Quad + Incline Press + Upper Back",
-      "items": [
-        { "id": "leg-press", "name": "Leg press", "sets": 3, "reps": "10–15", "kind": "compound", "track": "load", "priority": true },
-        { "id": "incline-press", "name": "Incline press", "alt": "Smith or machine", "sets": 3, "reps": "8–12", "kind": "compound", "track": "load", "priority": true, "pain": ["shoulder"], "notes": "Stop the bottom where the left shoulder is pain-free." },
-        { "id": "sa-cable-row", "name": "Single-arm cable row", "alt": "half-kneeling", "sets": 3, "reps": "10–12/side", "kind": "compound", "track": "load", "pain": ["elbow", "shoulder"], "notes": "Arm path stays in front. Stop at the torso line." },
-        { "id": "leg-extension", "name": "Leg extension", "sets": 3, "reps": "12–15", "kind": "isolation", "track": "load", "notes": "Pause at the top." },
-        { "id": "reverse-pec-deck", "name": "Reverse pec deck", "sets": 3, "reps": "12–20", "kind": "isolation", "track": "load" },
-        { "id": "pushdown", "name": "Cable triceps pushdown", "sets": 2, "reps": "10–15", "kind": "isolation", "track": "load", "notes": "Elbows stay at the sides." },
-        { "id": "step-up", "name": "Step-up", "alt": "knee-height box", "sets": 2, "reps": "8/leg", "kind": "functional", "track": "load" },
-        { "id": "dead-bug", "name": "Dead bug", "sets": 3, "reps": "8/side", "kind": "functional", "track": "reps" },
-        { "rehab": "A" },
-        { "rehab": "B" }
+      "blocks": [
+        {
+          "title": "Strength",
+          "format": "straight",
+          "items": [
+            {
+              "id": "leg-press",
+              "name": "Leg press",
+              "sets": 3,
+              "reps": "10–15",
+              "kind": "compound",
+              "track": "load",
+              "priority": true
+            }
+          ]
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "rest": 120,
+          "items": [
+            {
+              "id": "incline-press",
+              "name": "Incline press",
+              "alt": "Smith or machine",
+              "sets": 3,
+              "reps": "8–12",
+              "kind": "compound",
+              "track": "load",
+              "priority": true,
+              "pain": [
+                "shoulder"
+              ],
+              "notes": "Stop the bottom where the left shoulder is pain-free."
+            },
+            {
+              "id": "sa-cable-row",
+              "name": "Single-arm cable row",
+              "alt": "half-kneeling",
+              "sets": 3,
+              "reps": "10–12/side",
+              "kind": "compound",
+              "track": "load",
+              "pain": [
+                "elbow",
+                "shoulder"
+              ],
+              "notes": "Arm path stays in front. Stop at the torso line."
+            }
+          ]
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "rest": 90,
+          "notes": "Triset: one set of each, then rest.",
+          "items": [
+            {
+              "id": "leg-extension",
+              "name": "Leg extension",
+              "sets": 3,
+              "reps": "12–15",
+              "kind": "isolation",
+              "track": "load",
+              "notes": "Pause at the top.",
+              "technique": {
+                "type": "drop",
+                "drops": 2,
+                "fromWeek": 7
+              }
+            },
+            {
+              "id": "reverse-pec-deck",
+              "name": "Reverse pec deck",
+              "sets": 3,
+              "reps": "12–20",
+              "kind": "isolation",
+              "track": "load"
+            },
+            {
+              "id": "pushdown",
+              "name": "Cable triceps pushdown",
+              "sets": 2,
+              "reps": "10–15",
+              "kind": "isolation",
+              "track": "load",
+              "notes": "Elbows stay at the sides."
+            }
+          ]
+        },
+        {
+          "title": "Functional",
+          "format": "superset",
+          "rest": 60,
+          "items": [
+            {
+              "id": "step-up",
+              "name": "Step-up",
+              "alt": "knee-height box",
+              "sets": 2,
+              "reps": "8/leg",
+              "kind": "functional",
+              "track": "load"
+            },
+            {
+              "id": "dead-bug",
+              "name": "Dead bug",
+              "sets": 3,
+              "reps": "8/side",
+              "kind": "functional",
+              "track": "reps"
+            }
+          ]
+        },
+        {
+          "title": "Rehab",
+          "format": "straight",
+          "notes": "Coach-prescribed. Don't skip or swap.",
+          "items": [
+            {
+              "rehab": "A"
+            },
+            {
+              "rehab": "B"
+            }
+          ]
+        }
       ]
     },
     {
       "id": "d4",
       "name": "Day 4",
       "focus": "Posterior Chain + Arms + Conditioning",
-      "items": [
-        { "id": "hip-thrust", "name": "Barbell hip thrust", "alt": "or 45° back extension", "sets": 3, "reps": "8–12", "kind": "compound", "track": "load", "priority": true },
-        { "id": "sa-pulldown", "name": "Single-arm cable pulldown", "alt": "straps", "sets": 3, "reps": "10–12/side", "kind": "compound", "track": "load", "priority": true, "pain": ["elbow", "shoulder"], "notes": "Supinated or neutral, whichever is pain-free." },
-        { "id": "pec-deck", "name": "Pec deck", "sets": 3, "reps": "12–15", "kind": "isolation", "track": "load", "pain": ["shoulder"], "notes": "Moderate stretch only." },
-        { "id": "lying-leg-curl", "name": "Lying leg curl", "sets": 3, "reps": "10–15", "kind": "isolation", "track": "load" },
-        { "id": "cable-lateral", "name": "Cable lateral raise", "sets": 3, "reps": "12–20", "kind": "isolation", "track": "load" },
-        { "id": "cable-curl", "name": "Cable curl", "alt": "bar in front of body", "sets": 2, "reps": "12–15", "kind": "isolation", "track": "load", "pain": ["elbow"] },
-        { "id": "seated-calf", "name": "Seated calf raise", "sets": 3, "reps": "12–15", "kind": "isolation", "track": "load" },
-        { "id": "copenhagen", "name": "Copenhagen plank", "alt": "short lever", "sets": 2, "reps": "15–20 s/side", "kind": "functional", "track": "time" },
-        { "id": "sled-push", "name": "Sled push", "sets": 5, "reps": "20 m", "kind": "functional", "track": "load", "notes": "Walk back to rest. Pushing only, no grip." },
-        { "rehab": "A" },
-        { "rehab": "B" }
+      "blocks": [
+        {
+          "title": "Strength",
+          "format": "straight",
+          "items": [
+            {
+              "id": "hip-thrust",
+              "name": "Barbell hip thrust",
+              "alt": "or 45° back extension",
+              "sets": 3,
+              "reps": "8–12",
+              "kind": "compound",
+              "track": "load",
+              "priority": true
+            }
+          ]
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "rest": 120,
+          "items": [
+            {
+              "id": "sa-pulldown",
+              "name": "Single-arm cable pulldown",
+              "alt": "straps",
+              "sets": 3,
+              "reps": "10–12/side",
+              "kind": "compound",
+              "track": "load",
+              "priority": true,
+              "pain": [
+                "elbow",
+                "shoulder"
+              ],
+              "notes": "Supinated or neutral, whichever is pain-free."
+            },
+            {
+              "id": "pec-deck",
+              "name": "Pec deck",
+              "sets": 3,
+              "reps": "12–15",
+              "kind": "isolation",
+              "track": "load",
+              "pain": [
+                "shoulder"
+              ],
+              "notes": "Moderate stretch only."
+            }
+          ]
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "rest": 90,
+          "items": [
+            {
+              "id": "lying-leg-curl",
+              "name": "Lying leg curl",
+              "sets": 3,
+              "reps": "10–15",
+              "kind": "isolation",
+              "track": "load"
+            },
+            {
+              "id": "cable-lateral",
+              "name": "Cable lateral raise",
+              "sets": 3,
+              "reps": "12–20",
+              "kind": "isolation",
+              "track": "load",
+              "technique": {
+                "type": "drop",
+                "drops": 2,
+                "fromWeek": 7
+              }
+            }
+          ]
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "rest": 75,
+          "items": [
+            {
+              "id": "cable-curl",
+              "name": "Cable curl",
+              "alt": "bar in front of body",
+              "sets": 2,
+              "reps": "12–15",
+              "kind": "isolation",
+              "track": "load",
+              "pain": [
+                "elbow"
+              ]
+            },
+            {
+              "id": "seated-calf",
+              "name": "Seated calf raise",
+              "sets": 3,
+              "reps": "12–15",
+              "kind": "isolation",
+              "track": "load"
+            }
+          ]
+        },
+        {
+          "title": "Functional",
+          "format": "straight",
+          "items": [
+            {
+              "id": "copenhagen",
+              "name": "Copenhagen plank",
+              "alt": "short lever",
+              "sets": 2,
+              "reps": "15–20 s/side",
+              "kind": "functional",
+              "track": "time"
+            }
+          ]
+        },
+        {
+          "title": "Conditioning",
+          "format": "straight",
+          "rest": 60,
+          "items": [
+            {
+              "id": "sled-push",
+              "name": "Sled push",
+              "sets": 5,
+              "reps": "20 m",
+              "kind": "functional",
+              "track": "load",
+              "notes": "Walk back to rest. Pushing only, no grip."
+            }
+          ]
+        },
+        {
+          "title": "Rehab",
+          "format": "straight",
+          "notes": "Coach-prescribed. Don't skip or swap.",
+          "items": [
+            {
+              "rehab": "A"
+            },
+            {
+              "rehab": "B"
+            }
+          ]
+        }
       ]
     }
   ],
@@ -108,9 +691,39 @@
       "painKey": "elbow",
       "gate": "Move up a phase when pain is ≤2/10 during the drill, with no next-morning flare, for 2 weeks in a row. Drop back a phase if it flares.",
       "phases": [
-        { "phase": 1, "name": "Settle", "weeks": "1–2", "exercise": "Neutral-grip isometric elbow flexion at 90°", "dose": "4–5 × 30–45 s", "sets": 5, "reps": "30–45 s", "track": "time", "notes": "About 30–60% effort. Pain ≤3/10." },
-        { "phase": 2, "name": "Load", "weeks": "3–8", "exercise": "Slow hammer curl, 3 s up / 3 s down", "dose": "3 × 15 → 12 → 10 → 8", "sets": 3, "reps": "8–15", "track": "load", "notes": "Left arm first; right matches reps. Add 2×15 eccentric wrist extension." },
-        { "phase": 3, "name": "Restore", "weeks": "9–12", "exercise": "Hammer curl + reverse curl, normal tempo", "dose": "2–3 × 8–12", "sets": 3, "reps": "8–12", "track": "load", "notes": "Bring back grip-heavy work one exercise per week." }
+        {
+          "phase": 1,
+          "name": "Settle",
+          "weeks": "1–2",
+          "exercise": "Neutral-grip isometric elbow flexion at 90°",
+          "dose": "4–5 × 30–45 s",
+          "sets": 5,
+          "reps": "30–45 s",
+          "track": "time",
+          "notes": "About 30–60% effort. Pain ≤3/10."
+        },
+        {
+          "phase": 2,
+          "name": "Load",
+          "weeks": "3–8",
+          "exercise": "Slow hammer curl, 3 s up / 3 s down",
+          "dose": "3 × 15 → 12 → 10 → 8",
+          "sets": 3,
+          "reps": "8–15",
+          "track": "load",
+          "notes": "Left arm first; right matches reps. Add 2×15 eccentric wrist extension."
+        },
+        {
+          "phase": 3,
+          "name": "Restore",
+          "weeks": "9–12",
+          "exercise": "Hammer curl + reverse curl, normal tempo",
+          "dose": "2–3 × 8–12",
+          "sets": 3,
+          "reps": "8–12",
+          "track": "load",
+          "notes": "Bring back grip-heavy work one exercise per week."
+        }
       ]
     },
     {
@@ -119,34 +732,140 @@
       "painKey": "shoulder",
       "gate": "Generic template. Replace with your physio's plan once you have one. Move up a phase after 2 pain-free weeks (≤2/10).",
       "phases": [
-        { "phase": 1, "name": "Settle", "weeks": "1–2", "exercise": "Isometric shoulder extension into a padded wall", "dose": "5 × 30 s", "sets": 5, "reps": "30 s", "track": "time", "notes": "Build effort from 20% to 50%. Plus side-lying external rotation 2×15." },
-        { "phase": 2, "name": "Expose", "weeks": "3–8", "exercise": "Straight-arm cable pulldown, overhead to hip", "dose": "3 × 12–15, slow", "sets": 3, "reps": "12–15", "track": "load", "notes": "Each week go a few cm past the hip only if pain-free. Plus prone Y-raise 2×12." },
-        { "phase": 3, "name": "Restore", "weeks": "9–12", "exercise": "Full-range chest-supported row, then light behind-body cable curl", "dose": "2–3 × 10–12", "sets": 3, "reps": "10–12", "track": "load", "notes": "No dips until your clinician says so." }
+        {
+          "phase": 1,
+          "name": "Settle",
+          "weeks": "1–2",
+          "exercise": "Isometric shoulder extension into a padded wall",
+          "dose": "5 × 30 s",
+          "sets": 5,
+          "reps": "30 s",
+          "track": "time",
+          "notes": "Build effort from 20% to 50%. Plus side-lying external rotation 2×15."
+        },
+        {
+          "phase": 2,
+          "name": "Expose",
+          "weeks": "3–8",
+          "exercise": "Straight-arm cable pulldown, overhead to hip",
+          "dose": "3 × 12–15, slow",
+          "sets": 3,
+          "reps": "12–15",
+          "track": "load",
+          "notes": "Each week go a few cm past the hip only if pain-free. Plus prone Y-raise 2×12."
+        },
+        {
+          "phase": 3,
+          "name": "Restore",
+          "weeks": "9–12",
+          "exercise": "Full-range chest-supported row, then light behind-body cable curl",
+          "dose": "2–3 × 10–12",
+          "sets": 3,
+          "reps": "10–12",
+          "track": "load",
+          "notes": "No dips until your clinician says so."
+        }
       ]
     }
   ],
   "warmup": [
-    { "phase": "Raise", "drill": "Legs-only bike or incline walk", "dose": "4–5 min" },
-    { "phase": "Mobilize", "drill": "World's greatest stretch (no reach-back with left arm)", "dose": "5/side" },
-    { "phase": "Mobilize", "drill": "90/90 hip switches", "dose": "8/side" },
-    { "phase": "Mobilize", "drill": "Bodyweight box squat", "dose": "10" },
-    { "phase": "Mobilize", "drill": "Cat-camel + quadruped T-spine rotation", "dose": "8 + 6/side" },
-    { "phase": "Mobilize", "drill": "Wall slides (arms go up, not back)", "dose": "10" },
-    { "phase": "Activate", "drill": "Band external rotation at side", "dose": "2 × 15" },
-    { "phase": "Activate", "drill": "Band pull-aparts, palms up, stop in line with body", "dose": "2 × 15" },
-    { "phase": "Activate", "drill": "Wrist flexion/extension + tendon glides", "dose": "15 each + 5" },
-    { "phase": "Activate", "drill": "Left neutral-grip isometric elbow hold, ~30% effort", "dose": "2 × 20 s" },
-    { "phase": "Check", "drill": "Unloaded left shoulder extension to the pain edge — rate it", "dose": "1 rep" },
-    { "phase": "Potentiate", "drill": "Ramp-up sets on first lift: ~50% → 70% → 85%", "dose": "5 · 3 · 2" }
+    {
+      "phase": "Raise",
+      "drill": "Legs-only bike or incline walk",
+      "dose": "4–5 min"
+    },
+    {
+      "phase": "Mobilize",
+      "drill": "World's greatest stretch (no reach-back with left arm)",
+      "dose": "5/side"
+    },
+    {
+      "phase": "Mobilize",
+      "drill": "90/90 hip switches",
+      "dose": "8/side"
+    },
+    {
+      "phase": "Mobilize",
+      "drill": "Bodyweight box squat",
+      "dose": "10"
+    },
+    {
+      "phase": "Mobilize",
+      "drill": "Cat-camel + quadruped T-spine rotation",
+      "dose": "8 + 6/side"
+    },
+    {
+      "phase": "Mobilize",
+      "drill": "Wall slides (arms go up, not back)",
+      "dose": "10"
+    },
+    {
+      "phase": "Activate",
+      "drill": "Band external rotation at side",
+      "dose": "2 × 15"
+    },
+    {
+      "phase": "Activate",
+      "drill": "Band pull-aparts, palms up, stop in line with body",
+      "dose": "2 × 15"
+    },
+    {
+      "phase": "Activate",
+      "drill": "Wrist flexion/extension + tendon glides",
+      "dose": "15 each + 5"
+    },
+    {
+      "phase": "Activate",
+      "drill": "Left neutral-grip isometric elbow hold, ~30% effort",
+      "dose": "2 × 20 s"
+    },
+    {
+      "phase": "Check",
+      "drill": "Unloaded left shoulder extension to the pain edge — rate it",
+      "dose": "1 rep"
+    },
+    {
+      "phase": "Potentiate",
+      "drill": "Ramp-up sets on first lift: ~50% → 70% → 85%",
+      "dose": "5 · 3 · 2"
+    }
   ],
   "stretching": [
-    { "area": "Hip flexors & quads", "drill": "Half-kneeling hip-flexor stretch, glute squeezed", "dose": "2 × 30–45 s/side" },
-    { "area": "Hamstrings", "drill": "Supine strap hamstring stretch", "dose": "2 × 30–45 s/side" },
-    { "area": "Adductors", "drill": "Rocking frog stretch", "dose": "2 × 30–45 s" },
-    { "area": "Lats", "drill": "Kneeling bench lat stretch (shoulder in flexion)", "dose": "2 × 30–45 s" },
-    { "area": "Pecs", "drill": "Doorway stretch, elbow at 90°, gentle", "dose": "2 × 30 s/side" },
-    { "area": "T-spine", "drill": "Open books or foam-roller extensions", "dose": "8/side" },
-    { "area": "Forearm", "drill": "Gentle wrist-extensor stretch, ≤3/10", "dose": "2 × 30 s" }
+    {
+      "area": "Hip flexors & quads",
+      "drill": "Half-kneeling hip-flexor stretch, glute squeezed",
+      "dose": "2 × 30–45 s/side"
+    },
+    {
+      "area": "Hamstrings",
+      "drill": "Supine strap hamstring stretch",
+      "dose": "2 × 30–45 s/side"
+    },
+    {
+      "area": "Adductors",
+      "drill": "Rocking frog stretch",
+      "dose": "2 × 30–45 s"
+    },
+    {
+      "area": "Lats",
+      "drill": "Kneeling bench lat stretch (shoulder in flexion)",
+      "dose": "2 × 30–45 s"
+    },
+    {
+      "area": "Pecs",
+      "drill": "Doorway stretch, elbow at 90°, gentle",
+      "dose": "2 × 30 s/side"
+    },
+    {
+      "area": "T-spine",
+      "drill": "Open books or foam-roller extensions",
+      "dose": "8/side"
+    },
+    {
+      "area": "Forearm",
+      "drill": "Gentle wrist-extensor stretch, ≤3/10",
+      "dose": "2 × 30 s"
+    }
   ],
   "guide": [
     {
@@ -170,9 +889,11 @@
     {
       "title": "Progression",
       "items": [
-        "Double progression: when every set reaches the top of the rep range at the target RIR, add 2.5–5% load.",
-        "Only the last set of a machine or isolation exercise goes to 0–1 RIR.",
-        "Rest 2–3 min on compounds, 60–90 s on isolation."
+        "Double progression: when every set reaches the top of the rep range at the target RPE, add 2.5–5% load.",
+        "Only the last set of a machine or isolation exercise goes to RPE 9–10.",
+        "Rest 2–3 min on compounds, 60–90 s on isolation.",
+        "RPE = effort out of 10. RPE 10: no more reps possible. RPE 8: 2 reps left. RPE 6: 4 or more left.",
+        "Supersets and trisets: one set of each exercise back to back, then rest. Drop sets: after the last set, cut the weight about 20–25% and go again, twice, without resting."
       ]
     },
     {
@@ -203,5 +924,10 @@
         "Sleep 7–9 h."
       ]
     }
+  ],
+  "cautions": [
+    "grip",
+    "shoulder-ext",
+    "shoulder-stretch"
   ]
 }
