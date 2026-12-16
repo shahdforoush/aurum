@@ -20,7 +20,7 @@ export const store = {
   set program(p) { write(K.program, p); },
 
   get state() {
-    return { week: 1, rehabPhase: {}, restCompound: 150, restIsolation: 75, warmupDone: {}, ...read(K.state, {}) };
+    return { week: 1, rehabPhase: {}, restCompound: 150, restIsolation: 75, swaps: {}, restSound: true, keepAwake: true, ...read(K.state, {}) };
   },
   patchState(patch) { write(K.state, { ...this.state, ...patch }); },
 
@@ -84,8 +84,51 @@ export function setsFor(item, wk) {
   }
 }
 
-export const rirFor = (item, wk) =>
-  item.kind === 'compound' ? wk.rirCompound : item.kind === 'isolation' ? wk.rirIsolation : null;
+/** Convert an RIR target such as "2–3" into RPE ("7–8"). */
+export function toRpe(rir) {
+  if (rir === null || rir === undefined || rir === '') return null;
+  return String(rir).split(/[–-]/).map(x => String(10 - Number(x))).reverse().join('–');
+}
+
+/** RPE target for an item in a week. Items can override with their own `rpe`. */
+export function rpeFor(item, wk) {
+  if (item.rpe) return item.rpe;
+  if (item.kind === 'compound') return wk.rpeCompound ?? toRpe(wk.rirCompound);
+  if (item.kind === 'isolation') return wk.rpeIsolation ?? toRpe(wk.rirIsolation);
+  return null;
+}
+
+/** Days are organised into blocks. Older programs list `items`: each becomes its own block. */
+export function dayBlocks(day) {
+  if (Array.isArray(day.blocks)) return day.blocks;
+  return (day.items || []).map(i => ({
+    title: i.rehab ? 'Rehab' : i.kind ? i.kind[0].toUpperCase() + i.kind.slice(1) : 'Exercise',
+    format: 'straight', items: [i],
+  }));
+}
+
+export function formatLabel(format, n) {
+  if (format === 'circuit') return 'Circuit';
+  if (format !== 'superset' || n < 2) return '';
+  return n === 2 ? 'Superset' : n === 3 ? 'Triset' : 'Giant set';
+}
+
+export const blockLetter = i => String.fromCharCode(65 + i);
+export const slotKey = (dayId, slot) => `${dayId}/${slot}`;
+
+/** Technique (drop set, rest-pause) applies from its start week and never in a deload. */
+export function techniqueFor(item, wk) {
+  const t = item.technique;
+  if (!t || wk.deload || (t.fromWeek && wk.week < t.fromWeek)) return null;
+  return t;
+}
+export function techLabel(t) {
+  if (!t) return '';
+  const n = t.drops || t.extra || 1;
+  if (t.type === 'drop') return `last set + ${n} drop${n > 1 ? 's' : ''}`;
+  if (t.type === 'restpause') return `last set + ${n} rest-pause`;
+  return t.type;
+}
 
 /** Resolve a day item into a concrete exercise for the given week. */
 export function resolveItem(p, item, wk, state) {
@@ -95,13 +138,33 @@ export function resolveItem(p, item, wk, state) {
     const phaseN = state.rehabPhase[block.id] || 1;
     const ph = block.phases.find(x => x.phase === phaseN) || block.phases[0];
     return {
-      id: `rehab-${block.id}-p${ph.phase}`, rehabId: block.id, isRehab: true,
-      name: ph.exercise, alt: block.title, block, phase: ph,
+      id: `rehab-${block.id}-p${ph.phase}`, slot: `rehab-${block.id}`, rehabId: block.id, isRehab: true,
+      name: ph.exercise, alt: block.title, phase: ph, rehabGate: block.gate,
       sets: wk.deload ? Math.max(1, Math.ceil(ph.sets / 2)) : ph.sets, reps: ph.reps, kind: 'rehab',
-      track: ph.track, notes: ph.notes, pain: [block.painKey],
+      track: ph.track, notes: ph.notes, pain: [block.painKey], rpe: null,
     };
   }
-  return { ...item, sets: setsFor(item, wk), rir: rirFor(item, wk) };
+  const { technique, ...rest } = item;
+  return { ...rest, slot: item.id, sets: setsFor(item, wk), rpe: rpeFor(item, wk), technique: techniqueFor(item, wk) };
+}
+
+/** Apply a client's saved swap ("use X instead of Y on this day") to a resolved item. */
+export function applySwap(day, it, wk, state) {
+  const s = !it.isRehab && state.swaps?.[slotKey(day.id, it.slot)];
+  if (!s) return it;
+  const kind = s.kind || it.kind;
+  return {
+    ...it, id: s.id, name: s.name, alt: '', notes: '', swap: '', kind, track: s.track || it.track,
+    rpe: rpeFor({ kind }, wk), swappedFrom: it.name, swapReason: s.reason || '', savedSwap: true,
+  };
+}
+
+/** A day's blocks with every item resolved for the week, swaps applied. */
+export function resolveDay(p, day, wk, state) {
+  return dayBlocks(day).map(b => ({
+    title: b.title || '', format: b.format || 'straight', rest: b.rest ?? null, notes: b.notes || '',
+    items: (b.items || []).map(i => resolveItem(p, i, wk, state)).filter(Boolean).map(i => applySwap(day, i, wk, state)),
+  })).filter(b => b.items.length);
 }
 
 /** Next day to train in the current week. */
