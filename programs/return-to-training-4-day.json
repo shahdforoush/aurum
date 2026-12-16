@@ -1,0 +1,979 @@
+{
+  "schema": 2,
+  "id": "rtt-general-4day-v1",
+  "title": "Return to Training",
+  "subtitle": "4-Day Full Body · 12 weeks",
+  "client": "",
+  "coach": "",
+  "units": "lb",
+  "goals": {
+    "summary": "Get back into a routine, build muscle and lose fat",
+    "rate": "0.5–1% of bodyweight per week"
+  },
+  "weeks": [
+    {
+      "week": 1,
+      "block": "Block 1",
+      "sets": "two",
+      "note": "Re-entry. Use 60–70% of your old working weights. Expect soreness.",
+      "rpeCompound": "6",
+      "rpeIsolation": "7"
+    },
+    {
+      "week": 2,
+      "block": "Block 1",
+      "sets": "base",
+      "note": "Find your true working loads.",
+      "rpeCompound": "7",
+      "rpeIsolation": "8"
+    },
+    {
+      "week": 3,
+      "block": "Block 1",
+      "sets": "base",
+      "note": "Add load wherever you hit the top of the rep range.",
+      "rpeCompound": "7–8",
+      "rpeIsolation": "8"
+    },
+    {
+      "week": 4,
+      "block": "Block 1",
+      "sets": "base",
+      "note": "",
+      "rpeCompound": "8",
+      "rpeIsolation": "9"
+    },
+    {
+      "week": 5,
+      "block": "Block 1",
+      "sets": "base",
+      "note": "Hardest week of Block 1.",
+      "rpeCompound": "8–9",
+      "rpeIsolation": "9–10"
+    },
+    {
+      "week": 6,
+      "block": "Deload",
+      "sets": "half",
+      "deload": true,
+      "note": "Deload: half the sets. Note how your body feels, your bodyweight trend and your strength.",
+      "rpeCompound": "6",
+      "rpeIsolation": "6"
+    },
+    {
+      "week": 7,
+      "block": "Block 2",
+      "sets": "plus",
+      "note": "+1 set on priority lifts (marked ★). Drop sets and myo-reps start on the last set of marked exercises.",
+      "rpeCompound": "7",
+      "rpeIsolation": "8"
+    },
+    {
+      "week": 8,
+      "block": "Block 2",
+      "sets": "plus",
+      "note": "",
+      "rpeCompound": "7–8",
+      "rpeIsolation": "8"
+    },
+    {
+      "week": 9,
+      "block": "Block 2",
+      "sets": "plus",
+      "note": "",
+      "rpeCompound": "8",
+      "rpeIsolation": "9"
+    },
+    {
+      "week": 10,
+      "block": "Block 2",
+      "sets": "plus",
+      "note": "",
+      "rpeCompound": "8–9",
+      "rpeIsolation": "9–10"
+    },
+    {
+      "week": 11,
+      "block": "Block 2",
+      "sets": "plus",
+      "note": "Hardest week of the program.",
+      "rpeCompound": "9",
+      "rpeIsolation": "9–10"
+    },
+    {
+      "week": 12,
+      "block": "Deload",
+      "sets": "half",
+      "deload": true,
+      "note": "Deload and review with your coach.",
+      "rpeCompound": "6",
+      "rpeIsolation": "6"
+    }
+  ],
+  "days": [
+    {
+      "id": "d1",
+      "name": "Day 1",
+      "focus": "Squat + Chest & Back",
+      "warmup": [
+        {
+          "phase": "Raise",
+          "drill": "Bike or incline walk",
+          "dose": "3 min"
+        },
+        {
+          "phase": "Stretch",
+          "drill": "Half-kneeling hip-flexor stretch",
+          "dose": "30 s/side"
+        },
+        {
+          "phase": "Stretch",
+          "drill": "Doorway pec stretch",
+          "dose": "30 s/side"
+        },
+        {
+          "phase": "Mobilize",
+          "drill": "Knee-to-wall ankle rocks",
+          "dose": "10/side"
+        },
+        {
+          "phase": "Prehab",
+          "drill": "Band external rotation at side",
+          "dose": "15/side"
+        },
+        {
+          "phase": "Prehab",
+          "drill": "Band pull-apart",
+          "dose": "15"
+        }
+      ],
+      "blocks": [
+        {
+          "title": "Opener",
+          "format": "straight",
+          "items": [
+            {
+              "id": "goblet-squat",
+              "name": "Goblet squat",
+              "sets": 2,
+              "reps": "10",
+              "kind": "functional",
+              "track": "load",
+              "rpe": "5–6",
+              "rest": 60,
+              "notes": "Slow and deep. Groove the squat."
+            }
+          ],
+          "notes": "Opener: light and smooth, RPE 5–6. It finishes the warm-up."
+        },
+        {
+          "title": "Strength",
+          "format": "straight",
+          "items": [
+            {
+              "id": "hack-squat",
+              "name": "Hack squat",
+              "sets": 3,
+              "reps": "6–10",
+              "kind": "compound",
+              "track": "load",
+              "alt": "or high-bar back squat",
+              "priority": true,
+              "rest": 150,
+              "warmup": [
+                {
+                  "pct": 50,
+                  "reps": 8
+                },
+                {
+                  "pct": 70,
+                  "reps": 5
+                },
+                {
+                  "pct": 85,
+                  "reps": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "items": [
+            {
+              "id": "machine-chest-press",
+              "name": "Machine chest press",
+              "sets": 3,
+              "reps": "8–12",
+              "kind": "compound",
+              "track": "load"
+            },
+            {
+              "id": "lat-pulldown",
+              "name": "Wide-grip lat pulldown",
+              "sets": 3,
+              "reps": "8–12",
+              "kind": "compound",
+              "track": "load"
+            }
+          ],
+          "rest": 120,
+          "notes": "Antagonist superset: press, then pull, then rest."
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "items": [
+            {
+              "id": "seated-leg-curl",
+              "name": "Seated leg curl",
+              "sets": 2,
+              "reps": "10–15",
+              "kind": "isolation",
+              "track": "load"
+            },
+            {
+              "id": "leg-extension",
+              "name": "Leg extension",
+              "sets": 2,
+              "reps": "12–15",
+              "kind": "isolation",
+              "track": "load"
+            }
+          ],
+          "rest": 90,
+          "notes": "Antagonist superset: hamstrings and quads."
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "items": [
+            {
+              "id": "cable-lateral",
+              "name": "Cable lateral raise",
+              "sets": 3,
+              "reps": "12–20",
+              "kind": "isolation",
+              "track": "load",
+              "technique": {
+                "type": "myo",
+                "drops": 3,
+                "fromWeek": 7
+              }
+            },
+            {
+              "id": "reverse-pec-deck",
+              "name": "Reverse pec deck",
+              "sets": 2,
+              "reps": "12–20",
+              "kind": "isolation",
+              "track": "load"
+            }
+          ],
+          "rest": 75,
+          "notes": "Same-muscle superset: side and rear delts."
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "items": [
+            {
+              "id": "oh-triceps-ext",
+              "name": "Overhead cable triceps extension",
+              "sets": 2,
+              "reps": "10–15",
+              "kind": "isolation",
+              "track": "load",
+              "technique": {
+                "type": "drop",
+                "drops": 2,
+                "fromWeek": 7
+              }
+            },
+            {
+              "id": "cable-curl",
+              "name": "Cable curl",
+              "sets": 2,
+              "reps": "10–15",
+              "kind": "isolation",
+              "track": "load"
+            }
+          ],
+          "rest": 60,
+          "notes": "Antagonist superset: triceps and biceps."
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "name": "Day 2",
+      "focus": "Hinge + Shoulders & Back + Power",
+      "warmup": [
+        {
+          "phase": "Raise",
+          "drill": "Rowing machine or bike",
+          "dose": "3 min"
+        },
+        {
+          "phase": "Stretch",
+          "drill": "Supine strap hamstring stretch",
+          "dose": "30 s/side"
+        },
+        {
+          "phase": "Stretch",
+          "drill": "Kneeling bench lat stretch",
+          "dose": "30 s"
+        },
+        {
+          "phase": "Mobilize",
+          "drill": "Cat-camel + quadruped T-spine rotation",
+          "dose": "8 + 6/side"
+        },
+        {
+          "phase": "Prehab",
+          "drill": "Glute bridge",
+          "dose": "15"
+        },
+        {
+          "phase": "Prehab",
+          "drill": "Wall slide",
+          "dose": "10"
+        }
+      ],
+      "blocks": [
+        {
+          "title": "Power",
+          "format": "straight",
+          "items": [
+            {
+              "id": "box-jump",
+              "name": "Box jump",
+              "sets": 3,
+              "reps": "3",
+              "kind": "functional",
+              "track": "reps",
+              "alt": "step down",
+              "rest": 75,
+              "notes": "Land soft. Full rest between sets."
+            }
+          ],
+          "notes": "Opener: low-fatigue power to wake up the nervous system."
+        },
+        {
+          "title": "Strength",
+          "format": "straight",
+          "items": [
+            {
+              "id": "rdl",
+              "name": "Romanian deadlift",
+              "sets": 3,
+              "reps": "6–10",
+              "kind": "compound",
+              "track": "load",
+              "priority": true,
+              "rest": 150,
+              "warmup": [
+                {
+                  "pct": 50,
+                  "reps": 8
+                },
+                {
+                  "pct": 70,
+                  "reps": 5
+                },
+                {
+                  "pct": 85,
+                  "reps": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "items": [
+            {
+              "id": "seated-db-press",
+              "name": "Seated dumbbell shoulder press",
+              "sets": 3,
+              "reps": "8–12",
+              "kind": "compound",
+              "track": "load"
+            },
+            {
+              "id": "neutral-pulldown",
+              "name": "Neutral-grip pulldown",
+              "sets": 3,
+              "reps": "8–12",
+              "kind": "compound",
+              "track": "load",
+              "alt": "or pull-up"
+            }
+          ],
+          "rest": 120,
+          "notes": "Antagonist superset: vertical press and vertical pull."
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "items": [
+            {
+              "id": "cs-row",
+              "name": "Chest-supported row",
+              "sets": 3,
+              "reps": "10–12",
+              "kind": "compound",
+              "track": "load",
+              "alt": "machine or T-bar"
+            },
+            {
+              "id": "straight-arm-pulldown",
+              "name": "Straight-arm cable pulldown",
+              "sets": 2,
+              "reps": "12–15",
+              "kind": "isolation",
+              "track": "load",
+              "technique": {
+                "type": "drop",
+                "drops": 2,
+                "fromWeek": 7
+              }
+            }
+          ],
+          "rest": 90,
+          "notes": "Same-muscle superset: upper back and lats."
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "items": [
+            {
+              "id": "hammer-curl",
+              "name": "Hammer curl",
+              "sets": 2,
+              "reps": "10–15",
+              "kind": "isolation",
+              "track": "load"
+            },
+            {
+              "id": "pushdown",
+              "name": "Cable triceps pushdown",
+              "sets": 2,
+              "reps": "10–15",
+              "kind": "isolation",
+              "track": "load",
+              "technique": {
+                "type": "myo",
+                "drops": 3,
+                "fromWeek": 7
+              }
+            }
+          ],
+          "rest": 60,
+          "notes": "Antagonist superset: biceps and triceps."
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "straight",
+          "items": [
+            {
+              "id": "standing-calf",
+              "name": "Standing calf raise",
+              "sets": 2,
+              "reps": "10–15",
+              "kind": "isolation",
+              "track": "load",
+              "rest": 60,
+              "notes": "Pause at the bottom.",
+              "technique": {
+                "type": "myo",
+                "drops": 3,
+                "fromWeek": 7
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "name": "Day 3",
+      "focus": "Quads + Incline Press + Upper Back",
+      "warmup": [
+        {
+          "phase": "Raise",
+          "drill": "Bike",
+          "dose": "3 min"
+        },
+        {
+          "phase": "Stretch",
+          "drill": "Couch stretch",
+          "dose": "30 s/side"
+        },
+        {
+          "phase": "Stretch",
+          "drill": "Doorway pec stretch",
+          "dose": "30 s/side"
+        },
+        {
+          "phase": "Mobilize",
+          "drill": "Open book",
+          "dose": "8/side"
+        },
+        {
+          "phase": "Prehab",
+          "drill": "Spanish squat hold (band)",
+          "dose": "2 × 20 s"
+        },
+        {
+          "phase": "Prehab",
+          "drill": "Face pull, light",
+          "dose": "15"
+        }
+      ],
+      "blocks": [
+        {
+          "title": "Opener",
+          "format": "straight",
+          "items": [
+            {
+              "id": "step-up",
+              "name": "Step-up",
+              "sets": 2,
+              "reps": "8/leg",
+              "kind": "functional",
+              "track": "load",
+              "alt": "knee-height box",
+              "rpe": "5–6",
+              "rest": 45,
+              "notes": "Bodyweight or light dumbbells. Drive through the whole foot."
+            }
+          ],
+          "notes": "Opener: light and smooth, RPE 5–6. It finishes the warm-up."
+        },
+        {
+          "title": "Strength",
+          "format": "straight",
+          "items": [
+            {
+              "id": "leg-press",
+              "name": "Leg press",
+              "sets": 3,
+              "reps": "8–12",
+              "kind": "compound",
+              "track": "load",
+              "priority": true,
+              "rest": 150,
+              "warmup": [
+                {
+                  "pct": 50,
+                  "reps": 8
+                },
+                {
+                  "pct": 70,
+                  "reps": 5
+                },
+                {
+                  "pct": 85,
+                  "reps": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "items": [
+            {
+              "id": "incline-press",
+              "name": "Incline press",
+              "sets": 3,
+              "reps": "8–12",
+              "kind": "compound",
+              "track": "load",
+              "alt": "Smith or machine"
+            },
+            {
+              "id": "sa-cable-row",
+              "name": "Single-arm cable row",
+              "sets": 3,
+              "reps": "10–12/side",
+              "kind": "compound",
+              "track": "load"
+            }
+          ],
+          "rest": 120,
+          "notes": "Antagonist superset: press, then pull, then rest."
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "items": [
+            {
+              "id": "leg-extension",
+              "name": "Leg extension",
+              "sets": 3,
+              "reps": "12–15",
+              "kind": "isolation",
+              "track": "load",
+              "notes": "Pause at the top.",
+              "technique": {
+                "type": "drop",
+                "drops": 2,
+                "fromWeek": 7
+              }
+            },
+            {
+              "id": "lying-leg-curl",
+              "name": "Lying leg curl",
+              "sets": 2,
+              "reps": "10–15",
+              "kind": "isolation",
+              "track": "load"
+            }
+          ],
+          "rest": 90,
+          "notes": "Antagonist superset: quads and hamstrings."
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "items": [
+            {
+              "id": "pec-deck",
+              "name": "Pec deck",
+              "sets": 3,
+              "reps": "12–15",
+              "kind": "isolation",
+              "track": "load",
+              "technique": {
+                "type": "drop",
+                "drops": 2,
+                "fromWeek": 7
+              }
+            },
+            {
+              "id": "face-pull",
+              "name": "Face pull",
+              "sets": 3,
+              "reps": "12–15",
+              "kind": "isolation",
+              "track": "load"
+            }
+          ],
+          "rest": 75,
+          "notes": "Antagonist superset: chest and rear delts."
+        },
+        {
+          "title": "Functional",
+          "format": "straight",
+          "items": [
+            {
+              "id": "dead-bug",
+              "name": "Dead bug",
+              "sets": 2,
+              "reps": "8/side",
+              "kind": "functional",
+              "track": "reps",
+              "rest": 30,
+              "notes": "Low back stays flat on the floor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "name": "Day 4",
+      "focus": "Glutes & Hamstrings + Arms + Conditioning",
+      "warmup": [
+        {
+          "phase": "Raise",
+          "drill": "Incline walk",
+          "dose": "3 min"
+        },
+        {
+          "phase": "Stretch",
+          "drill": "90/90 hip switches",
+          "dose": "8/side"
+        },
+        {
+          "phase": "Stretch",
+          "drill": "Rocking frog stretch",
+          "dose": "30 s"
+        },
+        {
+          "phase": "Mobilize",
+          "drill": "World's greatest stretch",
+          "dose": "4/side"
+        },
+        {
+          "phase": "Prehab",
+          "drill": "Copenhagen plank, short lever",
+          "dose": "15 s/side"
+        },
+        {
+          "phase": "Prehab",
+          "drill": "Wrist flexion/extension + tendon glides",
+          "dose": "15 each"
+        }
+      ],
+      "blocks": [
+        {
+          "title": "Opener",
+          "format": "straight",
+          "items": [
+            {
+              "id": "back-extension",
+              "name": "45° back extension",
+              "sets": 2,
+              "reps": "12",
+              "kind": "compound",
+              "track": "load",
+              "rpe": "5–6",
+              "rest": 45,
+              "notes": "Bodyweight. Squeeze the glutes at the top."
+            }
+          ],
+          "notes": "Opener: light and smooth, RPE 5–6. It finishes the warm-up."
+        },
+        {
+          "title": "Strength",
+          "format": "straight",
+          "items": [
+            {
+              "id": "hip-thrust",
+              "name": "Barbell hip thrust",
+              "sets": 3,
+              "reps": "8–12",
+              "kind": "compound",
+              "track": "load",
+              "alt": "or machine hip thrust",
+              "priority": true,
+              "rest": 150,
+              "warmup": [
+                {
+                  "pct": 50,
+                  "reps": 8
+                },
+                {
+                  "pct": 70,
+                  "reps": 5
+                },
+                {
+                  "pct": 85,
+                  "reps": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "items": [
+            {
+              "id": "db-bench",
+              "name": "Dumbbell bench press",
+              "sets": 3,
+              "reps": "8–12",
+              "kind": "compound",
+              "track": "load"
+            },
+            {
+              "id": "db-row",
+              "name": "One-arm dumbbell row",
+              "sets": 3,
+              "reps": "10–12/side",
+              "kind": "compound",
+              "track": "load"
+            }
+          ],
+          "rest": 120,
+          "notes": "Antagonist superset: press, then pull, then rest."
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "items": [
+            {
+              "id": "incline-db-curl",
+              "name": "Incline dumbbell curl",
+              "sets": 2,
+              "reps": "10–15",
+              "kind": "isolation",
+              "track": "load"
+            },
+            {
+              "id": "kickback",
+              "name": "Cable triceps kickback",
+              "sets": 2,
+              "reps": "12–15",
+              "kind": "isolation",
+              "track": "load",
+              "technique": {
+                "type": "drop",
+                "drops": 2,
+                "fromWeek": 7
+              }
+            }
+          ],
+          "rest": 60,
+          "notes": "Antagonist superset: biceps and triceps."
+        },
+        {
+          "title": "Hypertrophy",
+          "format": "superset",
+          "items": [
+            {
+              "id": "machine-lateral",
+              "name": "Machine lateral raise",
+              "sets": 3,
+              "reps": "12–20",
+              "kind": "isolation",
+              "track": "load",
+              "alt": "or cable",
+              "technique": {
+                "type": "myo",
+                "drops": 3,
+                "fromWeek": 7
+              }
+            },
+            {
+              "id": "seated-calf",
+              "name": "Seated calf raise",
+              "sets": 3,
+              "reps": "12–15",
+              "kind": "isolation",
+              "track": "load"
+            }
+          ],
+          "rest": 60,
+          "notes": "Non-competing pair to save time: delts and calves."
+        },
+        {
+          "title": "Conditioning",
+          "format": "straight",
+          "items": [
+            {
+              "id": "sled-push",
+              "name": "Sled push",
+              "sets": 4,
+              "reps": "20 m",
+              "kind": "functional",
+              "track": "load",
+              "rest": 60,
+              "notes": "Walk back to rest."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rehab": [
+
+  ],
+  "warmup": [
+    {
+      "phase": "Raise",
+      "drill": "Bike, rower or incline walk",
+      "dose": "3 min"
+    },
+    {
+      "phase": "Stretch",
+      "drill": "World's greatest stretch",
+      "dose": "4/side"
+    },
+    {
+      "phase": "Mobilize",
+      "drill": "Cat-camel + T-spine rotation",
+      "dose": "8 + 6/side"
+    },
+    {
+      "phase": "Prehab",
+      "drill": "Band pull-apart + band external rotation",
+      "dose": "15 each"
+    }
+  ],
+  "stretching": [
+    {
+      "area": "Hip flexors & quads",
+      "drill": "Half-kneeling hip-flexor stretch, glute squeezed",
+      "dose": "2 × 30–45 s/side"
+    },
+    {
+      "area": "Hamstrings",
+      "drill": "Supine strap hamstring stretch",
+      "dose": "2 × 30–45 s/side"
+    },
+    {
+      "area": "Adductors",
+      "drill": "Rocking frog stretch",
+      "dose": "2 × 30–45 s"
+    },
+    {
+      "area": "Lats",
+      "drill": "Kneeling bench lat stretch (shoulder in flexion)",
+      "dose": "2 × 30–45 s"
+    },
+    {
+      "area": "Pecs",
+      "drill": "Doorway stretch, elbow at 90°, gentle",
+      "dose": "2 × 30 s/side"
+    },
+    {
+      "area": "T-spine",
+      "drill": "Open books or foam-roller extensions",
+      "dose": "8/side"
+    },
+    {
+      "area": "Forearms",
+      "drill": "Wrist flexor and extensor stretch",
+      "dose": "2 × 30 s each"
+    }
+  ],
+  "guide": [
+    {
+      "title": "How each workout runs",
+      "items": [
+        "Day warm-up (5–10 min): a few minutes of easy cardio, stretches for the muscles you train that day, then prehab for the joints you load.",
+        "Opener: one lighter movement to finish warming up. Keep it easy.",
+        "Main lifts next, while you are fresh. Ramp-up sets (W1–W3) come before the first working set.",
+        "Supersets pair opposite or same muscles: one set of each, back to back, then rest.",
+        "Drop sets and myo-reps are saved for the end, on machines and cables.",
+        "Whole session: 45–60 minutes."
+      ]
+    },
+    {
+      "title": "Progression",
+      "items": [
+        "Double progression: when every set reaches the top of the rep range at the target RPE, add 2.5–5% load.",
+        "Only the last set of a machine or isolation exercise goes to RPE 9–10.",
+        "RPE = effort out of 10. RPE 10: no more reps possible. RPE 8: 2 reps left. RPE 6: 4 or more left.",
+        "Drop sets: after the last set, cut the weight 20–25% and go again, twice, without resting.",
+        "Myo-reps: after the last set, rest 3–5 deep breaths, do 3–5 reps, and repeat for 3 mini-sets."
+      ]
+    },
+    {
+      "title": "Adjustments",
+      "items": [
+        "Reps drop on 2+ lifts for 2 sessions and your check-in is low: take the deload a week early.",
+        "Short on time: cut the last block first.",
+        "Any exercise that does not suit you: swap it for one from the library and tell your coach."
+      ]
+    },
+    {
+      "title": "Nutrition and recovery",
+      "items": [
+        "Fat loss: aim to lose 0.5–1% of bodyweight per week; adjust calories by the weekly trend.",
+        "Losing too slowly for 2 weeks: cut 150–250 kcal/day or add 2,000 steps/day.",
+        "Losing fast and strength falling: add 150–200 kcal/day, mostly carbs around training.",
+        "Protein: 0.7–1 g per lb of bodyweight per day over 3–5 meals.",
+        "Steps: 8,000–10,000/day. Sleep: 7–9 h."
+      ]
+    }
+  ]
+}
