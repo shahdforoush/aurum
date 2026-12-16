@@ -2,8 +2,8 @@ import {
   store, today, isoDate, parseDate, fmtDate, validateProgram, weekInfo, resolveDay, nextDay,
   daysDoneInWeek, lastEntry, repRange, e1rm, decodeProgram, rpeFor, toRpe, formatLabel,
   blockLetter as L, slotKey, techLabel, resolveItem, pctTarget,
-} from './store.js?v=6';
-import { lineChart } from './chart.js?v=6';
+} from './store.js?v=7';
+import { lineChart } from './chart.js?v=7';
 
 const BUILT_IN = 'programs/return-to-training.json';
 const $view = document.getElementById('view');
@@ -829,7 +829,7 @@ function programView(p) {
       }).join('')}</div></details>`;
     }).join('')}
 
-    <h2 class="section">Rehab</h2>
+    ${p.rehab?.length ? '<h2 class="section">Rehab</h2>' : ''}
     ${(p.rehab || []).map(r => {
       const cur = st.rehabPhase[r.id] || 1;
       return `<details class="fold"><summary><span>${h(r.title)} <span class="muted small" style="font-weight:400">· phase ${cur}</span></span></summary><div class="fold-body">
