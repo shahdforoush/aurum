@@ -1,9 +1,9 @@
 import {
   store, today, isoDate, parseDate, fmtDate, validateProgram, weekInfo, resolveDay, nextDay,
   daysDoneInWeek, lastEntry, repRange, e1rm, decodeProgram, rpeFor, toRpe, formatLabel,
-  blockLetter as L, slotKey, techLabel, resolveItem,
-} from './store.js?v=4';
-import { lineChart } from './chart.js?v=4';
+  blockLetter as L, slotKey, techLabel, resolveItem, pctTarget,
+} from './store.js?v=5';
+import { lineChart } from './chart.js?v=5';
 
 const BUILT_IN = 'programs/return-to-training.json';
 const $view = document.getElementById('view');
@@ -279,9 +279,12 @@ function newEntry(it, sessionId) {
   const last = lastEntry(store.sessions, it.id, sessionId);
   const lastMain = last ? last.entry.sets.filter(isMain) : [];
   const rows = [];
+  const tgt = pctTarget(store.program, it, store.sessions);
+  const work = tgt?.w ?? num(lastMain[0]?.w);
+  (it.warmup || []).forEach((wu, j) => rows.push({ t: 'warm', n: 0, j: j + 1, pct: wu.pct, w: '', r: '', rpe: '', done: false, pw: work ? String(roundTo(work * wu.pct / 100, store.program.units === 'kg' ? 2.5 : 5)) : '', pr: String(wu.reps ?? '') }));
   for (let k = 0; k < it.sets; k++) {
     const ls = lastMain[k] || lastMain[lastMain.length - 1];
-    rows.push({ t: 'set', n: k + 1, w: '', r: '', rpe: '', done: false, pw: ls?.w ?? '', pr: ls?.r ?? '' });
+    rows.push({ t: 'set', n: k + 1, w: '', r: '', rpe: '', done: false, pw: tgt?.w != null ? String(tgt.w) : ls?.w ?? '', pr: ls?.r ?? '' });
   }
   const tq = it.technique;
   if (tq && it.sets) {
@@ -386,7 +389,8 @@ function exerciseCard(p, d, it, label) {
   const [, hi] = repRange(it.reps);
   const load = it.track === 'load';
   const unitLbl = it.track === 'time' ? 'Sec' : 'Reps';
-  const target = `${it.sets} × ${h(it.reps)}${it.rpe ? ` · RPE ${h(it.rpe)}` : ''}`;
+  const tgt = pctTarget(p, it, store.sessions);
+  const target = `${it.sets} × ${h(it.reps)}${it.rpe ? ` · RPE ${h(it.rpe)}` : ''}${tgt ? ` · ${h(it.pct)}% ${tgt.w != null ? `≈ ${fmt(tgt.w)} ${h(p.units || 'lb')}` : '1RM'}` : ''}${it.tempo ? ` · tempo ${h(it.tempo)}` : ''}`;
 
   let hints = '';
   if (last) {
@@ -423,7 +427,9 @@ function exerciseCard(p, d, it, label) {
       ${it.isRehab ? '<span class="tag gold">Rehab</span>' : `<button class="icon-btn" data-act="swap" data-id="${h(it.id)}" aria-label="Swap exercise">${ICON.swap}</button>`}
     </div>
     <div class="ex-target">${target}${it.technique ? ` · <span class="tech">${h(techLabel(it.technique))}</span>` : ''}</div>
-    ${it.notes ? `<div class="ex-note">${h(it.notes)}</div>` : ''}
+    ${it.weekNote ? `<div class="ex-note gold">${h(it.weekNote)}</div>` : ''}
+    ${it.notes ? `<div class="ex-note"><span class="gold">Coach:</span> ${h(it.notes)}</div>` : ''}
+    ${tgt && tgt.w == null ? `<div class="ex-note faint">Log a set and the app will work out ${h(it.pct)}% for you.</div>` : ''}
     ${rehab}${hints}
     <div class="sets">
       <div class="set-row head ${load ? '' : 'no-load'}"><div>Set</div>${load ? `<div>${h(p.units || 'lb')}</div>` : ''}<div>${unitLbl}</div><div>RPE</div><div></div></div>
@@ -435,6 +441,7 @@ function exerciseCard(p, d, it, label) {
 
 function subWeightHint(e, k) {
   const prev = e.sets[k - 1], s = e.sets[k];
+  if (s.t === 'warm') return s.pw;
   const w = num(prev?.w) ?? num(prev?.pw);
   if (w === null) return '';
   return String(s.t === 'drop' ? roundTo(w * 0.8, 2.5) : w);
@@ -444,12 +451,12 @@ function setRow(it, e, s, k, load, hi) {
   const sub = !isMain(s);
   const prevMain = k > 0 && isMain(e.sets[k - 1]) ? e.sets[k - 1].w : '';
   const wPh = sub ? subWeightHint(e, k) : (s.pw !== '' ? s.pw : prevMain);
-  const idx = sub ? `<span class="sub-l">${s.t === 'drop' ? 'D' : 'RP'}${s.j}</span>` : s.n;
+  const idx = sub ? `<span class="sub-l">${s.t === 'warm' ? 'W' : s.t === 'drop' ? 'D' : 'RP'}${s.j}</span>` : s.n;
   const ex = h(it.id);
   return `<div class="set-row ${load ? '' : 'no-load'} ${s.done ? 'done' : ''} ${sub ? 'sub' : ''}" id="row-${ex}-${k}">
     <div class="idx">${idx}</div>
     ${load ? `<input class="input" type="number" inputmode="decimal" step="0.5" data-bind="w" data-ex="${ex}" data-k="${k}" value="${h(s.w)}" placeholder="${h(wPh)}">` : ''}
-    <input class="input" type="number" inputmode="numeric" data-bind="r" data-ex="${ex}" data-k="${k}" value="${h(s.r)}" placeholder="${h(sub ? '' : (s.pr || hi || ''))}">
+    <input class="input" type="number" inputmode="numeric" data-bind="r" data-ex="${ex}" data-k="${k}" value="${h(s.r)}" placeholder="${h(s.t === 'warm' ? s.pr : sub ? '' : (s.pr || hi || ''))}">
     <select class="input" data-bind="rpe" data-ex="${ex}" data-k="${k}">
       <option value="">RPE</option>${RPE_OPTS.map(n => `<option value="${n}" ${String(s.rpe) === n ? 'selected' : ''}>${n}</option>`).join('')}
     </select>
@@ -492,7 +499,7 @@ function paintRow(ex, k, done) {
   const next = e?.sets[k + 1];
   const inp = next && document.querySelector(`#row-${ex}-${k + 1} input[data-bind="w"]`);
   if (inp && !isMain(next)) inp.placeholder = subWeightHint(e, k + 1);
-  else if (inp && next.pw === '') inp.placeholder = e.sets[k].w;
+  else if (inp && next.pw === '' && isMain(e.sets[k])) inp.placeholder = e.sets[k].w;
 }
 
 // ---------- Rest logic ----------
@@ -505,7 +512,8 @@ function defaultRest(it) {
 function restAfter(d, id, k) {
   const it = d.items[id], rows = d.entries[id].sets, row = rows[k];
   const nx = rows[k + 1];
-  if (nx && !isMain(nx) && !nx.done) {
+  if (row.t === 'warm') return { secs: nx?.t === 'warm' ? 45 : 90, msg: nx?.t === 'warm' ? '' : 'Warm-up done. Working sets next' };
+  if (nx && (nx.t === 'drop' || nx.t === 'restpause') && !nx.done) {
     if (nx.t === 'restpause') return { secs: 15, msg: 'Rest-pause: 15 s, then go again' };
     return { secs: 0, msg: 'Drop set: cut the weight about 20% and go' };
   }
@@ -517,7 +525,7 @@ function restAfter(d, id, k) {
       if (r2 && !r2.done) return { secs: 0, msg: `Next: ${L(bi)}${j + 1} · ${d.items[b.ids[j]].name}` };
     }
   }
-  return { secs: b?.rest || defaultRest(it) };
+  return { secs: (b && b.ids.length === 1 && it.rest) || b?.rest || it.rest || defaultRest(it) };
 }
 
 function afterSetDone(d, id, k) {
@@ -618,7 +626,18 @@ function importSheet() {
       <button class="btn primary" data-act="import-link">Import from link</button>
       <label class="btn ghost" style="cursor:pointer">Choose file<input type="file" accept=".json,application/json" id="imp-file" hidden></label>
       <button class="btn ghost" data-act="load-builtin">Load sample program</button>
-    </div>`);
+    </div>
+    <div id="catalog"></div>`);
+  loadCatalog();
+}
+
+// General programs the coach has published for everyone.
+async function loadCatalog() {
+  let list = [];
+  try { const r = await fetch('programs/index.json', { cache: 'no-store' }); if (r.ok) list = await r.json(); } catch {}
+  const el = document.getElementById('catalog');
+  if (!el || !Array.isArray(list) || !list.length) return;
+  el.innerHTML = `<h3 style="margin-top:22px">Programs from your coach</h3><div class="stack">${list.map(x => `<button class="btn ghost" style="justify-content:space-between;text-align:left" data-act="load-catalog" data-file="${h(x.file)}"><span>${h(x.title)}<br><span class="muted small">${h(x.subtitle || '')}</span></span></button>`).join('')}</div>`;
 }
 
 function sessionDetailSheet(id) {
@@ -1077,8 +1096,9 @@ document.addEventListener('click', async e => {
         const e = d.entries[ex], s = e.sets[k], it = d.items[ex];
         s.done = !s.done; nowDone = s.done;
         if (s.done) {
-          if (s.w === '' && it.track === 'load') s.w = isMain(s) ? (s.pw !== '' ? s.pw : (k > 0 ? e.sets[k - 1].w : '')) : subWeightHint(e, k);
+          if (s.w === '' && it.track === 'load') s.w = isMain(s) ? (s.pw !== '' ? s.pw : (k > 0 && isMain(e.sets[k - 1]) ? e.sets[k - 1].w : '')) : subWeightHint(e, k);
           if (s.r === '' && isMain(s)) s.r = s.pr !== '' ? s.pr : String(repRange(it.reps)[1] ?? '');
+          if (s.r === '' && s.t === 'warm') s.r = s.pr;
         }
       });
       keepScroll(render);
@@ -1189,6 +1209,12 @@ document.addEventListener('click', async e => {
           await loadProgram(await decodeProgram(code), 'link');
         }
       } catch (err) { toast(err.message || 'That link could not be read'); }
+      break;
+    }
+    case 'load-catalog': {
+      const f = el.dataset.file;
+      if (!/^[a-z0-9-]+\.json$/i.test(f)) break;
+      try { await loadProgram(await (await fetch(`programs/${f}`, { cache: 'no-store' })).json(), 'library'); } catch { toast('Could not load that program'); }
       break;
     }
     case 'load-builtin':

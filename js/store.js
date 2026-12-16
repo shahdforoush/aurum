@@ -144,8 +144,12 @@ export function resolveItem(p, item, wk, state) {
       track: ph.track, notes: ph.notes, pain: [block.painKey], rpe: null,
     };
   }
-  const { technique, ...rest } = item;
-  return { ...rest, slot: item.id, sets: setsFor(item, wk), rpe: rpeFor(item, wk), technique: techniqueFor(item, wk) };
+  const { technique, byWeek, ...rest } = item;
+  const o = byWeek?.[wk.week] || {};
+  return {
+    ...rest, slot: item.id, reps: o.reps ?? item.reps, pct: o.pct ?? item.pct, weekNote: o.note || "",
+    sets: o.sets ?? setsFor(item, wk), rpe: o.rpe ?? rpeFor(item, wk), technique: techniqueFor(item, wk),
+  };
 }
 
 /** Apply a client's saved swap ("use X instead of Y on this day") to a resolved item. */
@@ -155,7 +159,7 @@ export function applySwap(day, it, wk, state) {
   const kind = s.kind || it.kind;
   return {
     ...it, id: s.id, name: s.name, alt: '', notes: '', swap: '', kind, track: s.track || it.track,
-    rpe: rpeFor({ kind }, wk), swappedFrom: it.name, swapReason: s.reason || '', savedSwap: true,
+    rpe: rpeFor({ kind }, wk), pct: undefined, swappedFrom: it.name, swapReason: s.reason || '', savedSwap: true,
   };
 }
 
@@ -191,6 +195,24 @@ export const repRange = reps => {
   const n = String(reps).match(/\d+/);
   return n ? [Number(n[0]), Number(n[0])] : [null, null];
 };
+
+/** Working weight from a %1RM target: the coach-entered max, else the best estimated max in the log. */
+export function pctTarget(p, it, sessions) {
+  if (!it.pct || it.track !== "load") return null;
+  const nums = String(it.pct).match(/\d+(\.\d+)?/g)?.map(Number);
+  if (!nums?.length) return null;
+  const pct = nums.reduce((a, b) => a + b, 0) / nums.length;
+  let max = Number(p.maxes?.[it.id]) || 0, from = "1RM";
+  if (!max) {
+    from = "est. 1RM";
+    for (const s of sessions) for (const x of s.entries?.[it.id]?.sets || []) {
+      if (x.done && (!x.t || x.t === "set")) max = Math.max(max, e1rm(Number(x.w), Number(x.r)));
+    }
+  }
+  if (!max) return { pct, w: null, from: "" };
+  const step = p.units === "kg" ? 2.5 : 5;
+  return { pct, w: Math.round((max * pct) / 100 / step) * step, from };
+}
 
 export const e1rm = (w, r) => (w > 0 && r > 0 ? w * (1 + Math.min(r, 15) / 30) : 0);
 
