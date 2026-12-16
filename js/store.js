@@ -7,6 +7,7 @@ const K = {
   checkins: 'aurum.checkins',
   waist: 'aurum.waist',
   draft: 'aurum.draft',
+  mine: 'aurum.myprograms',
 };
 
 const read = (k, fallback) => {
@@ -17,10 +18,13 @@ const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
 export const store = {
   get program() { return read(K.program, null); },
+  get myPrograms() { return read(K.mine, {}); },
+  saveMyProgram(p) { const m = this.myPrograms; m[p.id] = p; write(K.mine, m); },
+  removeMyProgram(id) { const m = this.myPrograms; delete m[id]; write(K.mine, m); },
   set program(p) { write(K.program, p); },
 
   get state() {
-    return { week: 1, rehabPhase: {}, restCompound: 150, restIsolation: 75, swaps: {}, restSound: true, keepAwake: true, ...read(K.state, {}) };
+    return { week: 1, rehabPhase: {}, restCompound: 150, restIsolation: 75, swaps: {}, restSound: true, keepAwake: true, checkinDay: null, startedOn: null, byProgram: {}, ...read(K.state, {}) };
   },
   patchState(patch) { write(K.state, { ...this.state, ...patch }); },
 
@@ -127,6 +131,7 @@ export function techLabel(t) {
   const n = t.drops || t.extra || 1;
   if (t.type === 'drop') return `last set + ${n} drop${n > 1 ? 's' : ''}`;
   if (t.type === 'restpause') return `last set + ${n} rest-pause`;
+  if (t.type === 'myo') return `last set + ${n} myo-rep mini-set${n > 1 ? 's' : ''}`;
   return t.type;
 }
 

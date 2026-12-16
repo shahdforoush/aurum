@@ -2,8 +2,8 @@ import {
   store, today, isoDate, parseDate, fmtDate, validateProgram, weekInfo, resolveDay, nextDay,
   daysDoneInWeek, lastEntry, repRange, e1rm, decodeProgram, rpeFor, toRpe, formatLabel,
   blockLetter as L, slotKey, techLabel, resolveItem, pctTarget,
-} from './store.js?v=5';
-import { lineChart } from './chart.js?v=5';
+} from './store.js?v=6';
+import { lineChart } from './chart.js?v=6';
 
 const BUILT_IN = 'programs/return-to-training.json';
 const $view = document.getElementById('view');
@@ -150,7 +150,7 @@ function rollingAvg(series, window = 7) {
   });
 }
 function weightGuidance(rate) {
-  if (rate === null) return 'Log your weight each morning. Trends appear after two weeks.';
+  if (rate === null) return 'Log your weight at each weekly check-in. Trends appear after two or three weeks.';
   if (rate > -0.5) return 'Losing under 0.5 lb/week. If this holds for 2 weeks, cut 150–250 kcal/day or add 2,000 steps/day.';
   if (rate < -2) return 'Losing over 2 lb/week. If strength is falling, add 150–200 kcal/day, mostly carbs around training.';
   return 'On track: 0.5–2 lb/week. Keep going.';
@@ -171,11 +171,12 @@ function render() {
   if (ui.tab === 'session') ui.tab = 'today';
   keepAwake(false);
   $tabbar.classList.remove('hidden');
-  $tabbar.innerHTML = ['today', 'program', 'library', 'progress', 'more'].map(t =>
-    `<button class="tab ${ui.tab === t ? 'on' : ''}" data-act="tab" data-tab="${t}">${ICON[t]}<span>${cap(t)}</span></button>`).join('');
-  const views = { today: todayView, program: programView, library: libraryView, progress: progressView, more: moreView };
+  if (ui.tab === 'library') ui.tab = 'programs';
+  $tabbar.innerHTML = ['today', 'program', 'programs', 'progress', 'more'].map(t =>
+    `<button class="tab ${ui.tab === t ? 'on' : ''}" data-act="tab" data-tab="${t}">${ICON[t === 'programs' ? 'library' : t]}<span>${t === 'program' ? 'Plan' : cap(t)}</span></button>`).join('');
+  const views = { today: todayView, program: programView, programs: programsView, progress: progressView, more: moreView };
   $view.innerHTML = views[ui.tab](p);
-  if (ui.tab === 'library') document.querySelectorAll('.chips.scroll .chip.on').forEach(c => c.scrollIntoView({ inline: 'center', block: 'nearest' }));
+  if (ui.tab === 'programs') loadCatalog('catalog-tab');
 }
 
 // ---------- Welcome ----------
@@ -239,8 +240,7 @@ function todayView(p) {
       ${p.days.map(d => `<button class="chip ${d.id === day.id ? 'on' : done.has(d.id) ? 'done' : ''}" data-act="pick-day" data-day="${d.id}">${done.has(d.id) ? '✓ ' : ''}${h(d.name)}</button>`).join('')}
     </div>
 
-    <h2 class="section">Morning check-in</h2>
-    ${checkinCard(ci)}
+    ${checkinSection(p, ci)}
 
     <h2 class="section">This week</h2>
     <div class="card"><div class="row">
@@ -249,6 +249,33 @@ function todayView(p) {
       <div class="stat"><div class="v num">${fmt(avg7)}</div><div class="l">7-day avg ${h(p.units || 'lb')}</div></div>
     </div></div>
   `;
+}
+
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const lastCheckin = () => Object.keys(store.checkins).filter(d => store.checkins[d].saved).sort().pop() || null;
+function periodStart(dow) { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() - dow + 7) % 7)); return isoDate(d); }
+function checkinSection(p, ci) {
+  const st = store.state;
+  if (st.checkinDay === null || st.checkinDay === undefined) {
+    return `<h2 class="section" id="checkin">Weekly check-in</h2><div class="card"><p class="muted small" style="margin-top:0">Pick the day you'll check in each week: your bodyweight and how the week felt.</p><button class="btn primary" data-act="ci-day-sheet">Choose check-in day</button></div>`;
+  }
+  const start = periodStart(st.checkinDay), last = lastCheckin();
+  const doneThis = !!last && last >= start;
+  const isDay = new Date().getDay() === st.checkinDay;
+  const due = !doneThis && (!st.startedOn || start >= st.startedOn);
+  if (isDay || due || ui.forceCheckin || ci?.saved) {
+    const title = isDay || doneThis || ui.forceCheckin ? 'Weekly check-in' : `Check-in due <span class="muted small" style="font-weight:400">· ${DAYS[st.checkinDay]}</span>`;
+    return `<h2 class="section" id="checkin">${title}</h2>${checkinCard(ci)}`;
+  }
+  const lc = last && store.checkins[last];
+  return `<h2 class="section" id="checkin">Weekly check-in</h2><div class="card"><div class="row between"><div><div>Next: <span class="gold">${DAYS[st.checkinDay]}</span></div>
+    <div class="muted small">${last ? `Last: ${fmtDate(last)}${num(lc.bw) !== null ? ` · ${fmt(num(lc.bw))} ${h(p.units || 'lb')}` : ''}` : 'No check-ins yet'}</div></div>
+    <button class="link-btn" data-act="ci-now">Check in now</button></div></div>`;
+}
+function checkinDaySheet(first) {
+  const cur = store.state.checkinDay;
+  openSheet(`<h3>Weekly check-in day</h3><p class="muted">${first ? 'Pick the day you\'ll check in each week. You can also check in on any other day from the More tab.' : 'Change the day you check in each week.'}</p>
+    <div class="chips" style="flex-wrap:wrap">${DAYS.map((d, i) => `<button class="chip ${cur === i ? 'on' : ''}" data-act="ci-day" data-v="${i}">${d}</button>`).join('')}</div>`);
 }
 
 const RATINGS = [
@@ -261,14 +288,14 @@ function checkinCard(ci) {
       <div><span class="num" style="font-size:22px;font-weight:650">${fmt(num(ci.bw))}</span> <span class="muted">${h(store.program.units || 'lb')}</span></div>
       <div class="muted small">${RATINGS.map(([k, l]) => `${l.split(' ')[0]} ${ci[k] ?? '–'}`).join(' · ')}</div></div>
       <button class="link-btn" data-act="edit-checkin">Edit</button></div>
-      ${low >= 2 ? '<div class="hint">Low readiness today. Keep loads steady and aim for the low end of the RPE target.</div>' : ''}
+      ${low >= 2 ? '<div class="hint">A tough week. Keep loads steady and aim for the low end of the RPE target.</div>' : ''}
     </div>`;
   }
   const c = ci || {};
   return `<div class="card stack">
     <label class="field"><span>Bodyweight (${h(store.program.units || 'lb')})</span>
       <input class="input num" type="number" inputmode="decimal" step="0.1" id="ci-bw" value="${h(c.bw ?? '')}" placeholder="e.g. 229.4"></label>
-    ${RATINGS.map(([k, l]) => `<div><div class="row between small"><span>${l}</span><span class="muted">1 poor · 5 great</span></div>
+    ${RATINGS.map(([k, l]) => `<div><div class="row between small"><span>${l}</span><span class="muted">past week · 1 poor, 5 great</span></div>
       <div class="chips" style="margin-top:6px">${[1, 2, 3, 4, 5].map(n => `<button class="chip sm ${c[k] === n ? 'on' : ''}" data-act="rate" data-k="${k}" data-v="${n}">${n}</button>`).join('')}</div></div>`).join('')}
     <button class="btn primary" data-act="save-checkin">Save check-in</button>
   </div>`;
@@ -338,7 +365,7 @@ function sessionCounts(d) {
 function sessionView(p, d) {
   const day = p.days.find(x => x.id === d.dayId);
   const { done, total } = sessionCounts(d);
-  const warm = (p.warmup || []).map(w => ({ k: w.phase, t: w.drill, dose: w.dose }));
+  const warm = dayWarmup(p, day).map(w => ({ k: w.phase, t: w.drill, dose: w.dose }));
   const cool = (p.stretching || []).map(w => ({ k: w.area, t: w.drill, dose: w.dose }));
   return `
     <div class="topbar">
@@ -361,6 +388,8 @@ function sessionView(p, d) {
     <button class="btn primary" data-act="finish-sheet" style="margin-top:8px">Finish session</button>
     <div style="height:90px"></div>`;
 }
+
+const dayWarmup = (p, day) => (day?.warmup?.length ? day.warmup : p.warmup) || [];
 
 function checkFold(key, title, list, state, open) {
   const n = list.filter((_, i) => state[i]).length;
@@ -451,7 +480,7 @@ function setRow(it, e, s, k, load, hi) {
   const sub = !isMain(s);
   const prevMain = k > 0 && isMain(e.sets[k - 1]) ? e.sets[k - 1].w : '';
   const wPh = sub ? subWeightHint(e, k) : (s.pw !== '' ? s.pw : prevMain);
-  const idx = sub ? `<span class="sub-l">${s.t === 'warm' ? 'W' : s.t === 'drop' ? 'D' : 'RP'}${s.j}</span>` : s.n;
+  const idx = sub ? `<span class="sub-l">${s.t === 'warm' ? 'W' : s.t === 'drop' ? 'D' : s.t === 'myo' ? 'M' : 'RP'}${s.j}</span>` : s.n;
   const ex = h(it.id);
   return `<div class="set-row ${load ? '' : 'no-load'} ${s.done ? 'done' : ''} ${sub ? 'sub' : ''}" id="row-${ex}-${k}">
     <div class="idx">${idx}</div>
@@ -513,8 +542,9 @@ function restAfter(d, id, k) {
   const it = d.items[id], rows = d.entries[id].sets, row = rows[k];
   const nx = rows[k + 1];
   if (row.t === 'warm') return { secs: nx?.t === 'warm' ? 45 : 90, msg: nx?.t === 'warm' ? '' : 'Warm-up done. Working sets next' };
-  if (nx && (nx.t === 'drop' || nx.t === 'restpause') && !nx.done) {
+  if (nx && (nx.t === 'drop' || nx.t === 'restpause' || nx.t === 'myo') && !nx.done) {
     if (nx.t === 'restpause') return { secs: 15, msg: 'Rest-pause: 15 s, then go again' };
+    if (nx.t === 'myo') return { secs: 15, msg: 'Myo-reps: 3–5 deep breaths, then 3–5 reps' };
     return { secs: 0, msg: 'Drop set: cut the weight about 20% and go' };
   }
   const bi = d.blocks.findIndex(b => b.ids.includes(id)), b = d.blocks[bi];
@@ -632,12 +662,12 @@ function importSheet() {
 }
 
 // General programs the coach has published for everyone.
-async function loadCatalog() {
+async function loadCatalog(target = 'catalog') {
   let list = [];
   try { const r = await fetch('programs/index.json', { cache: 'no-store' }); if (r.ok) list = await r.json(); } catch {}
-  const el = document.getElementById('catalog');
+  const el = document.getElementById(target);
   if (!el || !Array.isArray(list) || !list.length) return;
-  el.innerHTML = `<h3 style="margin-top:22px">Programs from your coach</h3><div class="stack">${list.map(x => `<button class="btn ghost" style="justify-content:space-between;text-align:left" data-act="load-catalog" data-file="${h(x.file)}"><span>${h(x.title)}<br><span class="muted small">${h(x.subtitle || '')}</span></span></button>`).join('')}</div>`;
+  el.innerHTML = target === 'catalog-tab' ? `<h2 class="section">From your coach's library</h2><div class="stack">` : `<h3 style="margin-top:22px">Programs from your coach</h3><div class="stack">${list.map(x => `<button class="btn ghost" style="justify-content:space-between;text-align:left" data-act="load-catalog" data-file="${h(x.file)}"><span>${h(x.title)}<br><span class="muted small">${h(x.subtitle || '')}</span></span></button>`).join('')}</div>`;
 }
 
 function sessionDetailSheet(id) {
@@ -710,10 +740,9 @@ function swapList() {
 }
 
 function libRow(e, act) {
-  const c = cautionsFor(e);
   return `<button class="list-item list-btn" data-act="${act}" data-ex="${h(e.id)}">
     <div><div>${h(e.name)}</div><div class="muted small">${h(e.muscle)} · ${h(e.equip)} · ${e.type.map(typeLabel).join(', ')}</div></div>
-    ${c.length ? `<span class="caution">⚠ ${h(c.join(', '))}</span>` : ''}</button>`;
+  </button>`;
 }
 
 function replaceDraftItem(d, oldId, ni) {
@@ -788,7 +817,7 @@ function programView(p) {
     ${p.days.map(day => {
       const blocks = resolveDay(p, day, wk, st);
       return `<details class="fold"><summary><span>${h(day.name)} <span class="muted small" style="font-weight:400">· ${h(day.focus)}</span></span></summary>
-      <div class="fold-body">${blocks.map((b, bi) => {
+      <div class="fold-body">${day.warmup?.length ? `<div class="pb"><div class="pb-head"><span>Warm-up</span></div><table class="simple">${day.warmup.map(w => `<tr><td><span class="muted small">${h(w.phase)}</span><br>${h(w.drill)}</td><td>${h(w.dose)}</td></tr>`).join('')}</table></div>` : ''}${blocks.map((b, bi) => {
         const fl = formatLabel(b.format, b.items.length), multi = b.items.length > 1;
         return `<div class="pb"><div class="pb-head"><span class="bl">${L(bi)}</span><span>${h(b.title)}</span>${fl ? `<span class="tag gold">${fl}</span>` : ''}
           ${b.rest ? `<span class="muted small" style="margin-left:auto">Rest ${fmtSecs(b.rest)}</span>` : ''}</div>
@@ -810,7 +839,7 @@ function programView(p) {
     }).join('')}
 
     <h2 class="section">Warm-up & mobility</h2>
-    <details class="fold"><summary>Warm-up (8–10 min)</summary><div class="fold-body"><table class="simple">
+    <details class="fold"><summary>${p.days.some(d => d.warmup?.length) ? 'General warm-up (days without their own)' : 'Warm-up (5–10 min)'}</summary><div class="fold-body"><table class="simple">
       ${(p.warmup || []).map(w => `<tr><td><span class="muted small">${h(w.phase)}</span><br>${h(w.drill)}</td><td>${h(w.dose)}</td></tr>`).join('')}</table></div></details>
     <details class="fold"><summary>Stretching (after training)</summary><div class="fold-body"><table class="simple">
       ${(p.stretching || []).map(w => `<tr><td><span class="muted small">${h(w.area)}</span><br>${h(w.drill)}</td><td>${h(w.dose)}</td></tr>`).join('')}</table></div></details>
@@ -913,7 +942,7 @@ function progressView(p) {
       <div style="margin-top:12px">${bwRecent.length >= 2 ? lineChart([
         { points: bwRecent.map(x => ({ x: parseDate(x.date).getTime(), y: x.y })), cls: 'none', dots: true },
         { points: avgRecent.map(x => ({ x: parseDate(x.date).getTime(), y: x.y })), cls: 'line' },
-      ], { goal, height: 170 }) + '<div class="legend"><span><i class="dot"></i>Daily</span><span><i></i>7-day average</span></div>' : '<div class="empty">Log your weight in the morning check-in to see your trend.</div>'}</div>
+      ], { goal, height: 170 }) + '<div class="legend"><span><i class="dot"></i>Check-ins</span><span><i></i>Average</span></div>' : '<div class="empty">Log your weight in the weekly check-in to see your trend.</div>'}</div>
       <div class="hint">${h(weightGuidance(rate))}</div>
     </div>
 
@@ -970,7 +999,14 @@ function moreView(p) {
         ${swaps.map(([k, s]) => `<div class="row between small" style="padding:6px 0"><span>${h(p.days.find(d => d.id === k.split('/')[0])?.name || '')}: ${h(s.name)}${s.reason ? ` <span class="muted">· ${h(s.reason)}</span>` : ''}</span>
           <button class="link-btn small" data-act="unswap" data-key="${h(k)}">Restore</button></div>`).join('')}` : ''}
       <div class="divider"></div>
-      <button class="btn ghost" data-act="import-sheet">Replace program</button>
+      <button class="btn ghost" data-act="tab" data-tab="programs">Manage programs</button>
+    </div>
+
+    <h2 class="section">Weekly check-in</h2>
+    <div class="card stack">
+      <div class="row between"><span>Check-in day</span><button class="link-btn" data-act="ci-day-sheet">${st.checkinDay === null || st.checkinDay === undefined ? 'Choose' : DAYS[st.checkinDay]}</button></div>
+      <button class="btn ghost" data-act="ci-now">Check in now</button>
+      <div class="muted small">You can check in on any day. Your coach sees it in the log you send.</div>
     </div>
 
     <h2 class="section">Rest timer</h2>
@@ -1000,14 +1036,46 @@ function moreView(p) {
 async function loadProgram(p, source) {
   validateProgram(p);
   const cur = store.program;
-  if (cur && cur.id !== p.id && !confirm(`Replace “${cur.title}” with “${p.title}”? Your logged history is kept.`)) return false;
+  if (cur && cur.id !== p.id && store.draft) { toast('Finish or cancel your workout first'); return false; }
+  if (cur && cur.id !== p.id && !confirm(`Switch from “${cur.title}” to “${p.title}”? Your logs and progress in each program are kept.`)) return false;
+  if (cur && cur.id !== p.id) switchState(cur.id, p.id);
+  else if (!cur) store.patchState({ week: 1, rehabPhase: {}, swaps: {} });
   store.program = p;
-  if (!cur || cur.id !== p.id) store.patchState({ week: 1, rehabPhase: {}, swaps: {} });
+  store.saveMyProgram(p);
   closeSheet();
   ui.tab = 'today';
   toast(`${p.title} loaded${source ? ` from ${source}` : ''}`);
   render();
+  if (store.state.checkinDay === null || store.state.checkinDay === undefined) checkinDaySheet(true);
   return true;
+}
+
+// Each program keeps its own week, rehab phases and swaps.
+function switchState(fromId, toId) {
+  const st = store.state, by = { ...(st.byProgram || {}) };
+  by[fromId] = { week: st.week, rehabPhase: st.rehabPhase, swaps: st.swaps };
+  store.patchState({ byProgram: by, ...(by[toId] || { week: 1, rehabPhase: {}, swaps: {} }) });
+}
+
+// ---------- Programs ----------
+function programsView(p) {
+  const st = store.state;
+  const others = Object.values(store.myPrograms).filter(x => x.id !== p.id);
+  return `
+    <div class="eyebrow">Programs</div>
+    <h1 class="title">Your programs</h1>
+    <p class="subtitle">Every program your coach has given you. Switch any time: each keeps its own week and swaps, and your log is kept.</p>
+    <div class="card gold"><div class="row between"><div><div class="eyebrow">Active</div><h3>${h(p.title)}</h3>
+      <div class="muted small">${h(p.subtitle || '')}${p.subtitle ? ' · ' : ''}Week ${st.week} of ${p.weeks.length}</div></div>
+      <button class="btn small" data-act="tab" data-tab="program">View plan</button></div></div>
+    ${others.length ? `<h2 class="section">On this phone</h2><div class="card" style="padding:0"><div class="list">${others.map(x => {
+      const wk = st.byProgram?.[x.id]?.week;
+      return `<div class="list-item"><div><div>${h(x.title)}</div><div class="muted small">${h(x.subtitle || '')}${wk ? `${x.subtitle ? ' · ' : ''}paused at week ${wk}` : ''}</div></div>
+        <div class="row" style="gap:10px"><button class="btn small primary" data-act="switch-prog" data-id="${h(x.id)}">Switch</button><button class="link-btn small" data-act="remove-prog" data-id="${h(x.id)}">Remove</button></div></div>`;
+    }).join('')}</div></div>` : ''}
+    <div id="catalog-tab"></div>
+    <h2 class="section">Add a program</h2>
+    <div class="card stack"><button class="btn ghost" data-act="import-sheet">Paste a link from your coach</button></div>`;
 }
 
 async function exportData() {
@@ -1084,7 +1152,7 @@ document.addEventListener('click', async e => {
       el.classList.toggle('on', on);
       el.querySelector('.box').innerHTML = on ? ICON.check : '';
       const d = store.draft, st = list === 'warm' ? d.warmup : d.cool;
-      const total = (list === 'warm' ? p.warmup : p.stretching).length;
+      const total = (list === 'warm' ? dayWarmup(p, p.days.find(x => x.id === d.dayId)) : p.stretching).length;
       document.getElementById(`${list}-count`).textContent = `${Object.values(st).filter(Boolean).length}/${total}`;
       break;
     }
@@ -1169,9 +1237,28 @@ document.addEventListener('click', async e => {
     case 'save-checkin': {
       const bw = num(document.getElementById('ci-bw')?.value);
       store.setCheckin(today(), { bw, saved: true });
-      ui.editCheckin = false; toast('Check-in saved'); keepScroll(render); break;
+      ui.editCheckin = false; ui.forceCheckin = false; toast('Check-in saved'); keepScroll(render); break;
     }
     case 'edit-checkin': ui.editCheckin = true; keepScroll(render); break;
+    case 'ci-day': {
+      const v = Number(el.dataset.v);
+      store.patchState({ checkinDay: v, startedOn: store.state.startedOn || today() });
+      closeSheet(); toast(`Weekly check-in: ${DAYS[v]}`); keepScroll(render); break;
+    }
+    case 'ci-day-sheet': checkinDaySheet(store.state.checkinDay === null || store.state.checkinDay === undefined); break;
+    case 'ci-now':
+      ui.forceCheckin = true; ui.tab = 'today'; render();
+      document.getElementById('checkin')?.scrollIntoView({ block: 'start' }); break;
+    case 'switch-prog': { const np = store.myPrograms[el.dataset.id]; if (np) await loadProgram(np, ''); break; }
+    case 'remove-prog': {
+      const x = store.myPrograms[el.dataset.id];
+      if (x && confirm(`Remove “${x.title}” from this phone? Your logged sessions stay in your history.`)) {
+        store.removeMyProgram(x.id);
+        const by = { ...(store.state.byProgram || {}) }; delete by[x.id]; store.patchState({ byProgram: by });
+        keepScroll(render);
+      }
+      break;
+    }
     case 'prog-week': ui.programWeek = Number(el.dataset.w); keepScroll(render); break;
     case 'set-week': store.patchState({ week: Number(el.dataset.w) }); toast(`Week ${el.dataset.w} is now current`); keepScroll(render); break;
     case 'week-step': {
@@ -1321,6 +1408,7 @@ async function refreshBuiltIn() {
 async function boot() {
   migrateDraft();
   await refreshBuiltIn();
+  if (store.program && !store.myPrograms[store.program.id]) store.saveMyProgram(store.program);
   await loadFromQuery();
   await loadFromHash();
   if (store.draft) ui.tab = 'session';
